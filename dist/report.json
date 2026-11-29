@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-11-29T18:41:55.881068+00:00",
+  "generated_at_utc": "2026-11-29T18:44:35.563133+00:00",
   "mode": "ci",
-  "total_entries": 111,
-  "dropped_count": 22,
+  "total_entries": 115,
+  "dropped_count": 19,
   "dropped": [
     {
       "group": "Azərbaycan",
@@ -91,23 +91,8 @@
     },
     {
       "group": "Rusiya",
-      "name": "РБК",
-      "reason": "http_403"
-    },
-    {
-      "group": "Rusiya",
       "name": "Москва 24",
       "reason": "no_upstream_match"
-    },
-    {
-      "group": "Rusiya",
-      "name": "ТНТ Music",
-      "reason": "no_upstream_match"
-    },
-    {
-      "group": "Rusiya",
-      "name": "Че",
-      "reason": "<urlopen error timed out>; http_403"
     },
     {
       "group": "Rusiya",
@@ -119,8 +104,8 @@
     "total_unique_channels": 100,
     "matched_epg_channels": 69,
     "written_channel_nodes": 69,
-    "written_programmes": 6811,
-    "epg_gz_bytes": 239312,
+    "written_programmes": 6810,
+    "epg_gz_bytes": 239135,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",

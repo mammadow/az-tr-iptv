@@ -22,7 +22,7 @@ https://operativmm.az/tvs/space/stream8/index.m3u8
 #EXTINF:-1 tvg-id="MedeniyyetTV.az" tvg-name="Mədəniyyət TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/fc/M%C9%99d%C9%99niyy%C9%99t_TV_logo.png" group-title="Azərbaycan",Mədəniyyət TV
 http://185.32.44.154/medeniyyet/index.m3u8
 #EXTINF:-1 tvg-id="BakuTV.az" tvg-name="Baku TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Baku_TV_%282018%29.png/500px-Baku_TV_%282018%29.png" group-title="Azərbaycan",Baku TV
-https://rtmp.baku.tv/hls/bakutv.m3u8
+https://rtmp.baku.tv/hls/bakutv_1080p.m3u8
 #EXTINF:-1 tvg-id="APATV.az" tvg-name="APA TV" group-title="Azərbaycan",APA TV
 http://stream.apa.tv/apastream/index.m3u8
 #EXTINF:-1 tvg-id="KanalS.az" tvg-name="Kanal S" tvg-logo="https://i.imgur.com/W0JBoSQ.png" group-title="Azərbaycan",Kanal S
@@ -46,7 +46,7 @@ https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 tvg-id="GunAZTV.az" tvg-name="GunAZ TV" group-title="Azərbaycan",GunAZ TV
 https://tv.gunaz.tv/hls/live.m3u8
 #EXTINF:-1 tvg-id="KNMusicTV.az" tvg-name="KN Music TV" tvg-logo="https://www.knmusictv.com/wp-content/uploads/2026/01/LOGO2112.png" group-title="Azərbaycan",KN Music TV
-https://cdn4.yayin.com.tr/kntv/video.m3u8
+https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="KonulTV.az" tvg-name="Konul TV" group-title="Azərbaycan",Konul TV
 http://cdn-konultvazerbaijan.yayin.com.tr/konultvazerbaijan/konultvazerbaijan/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="MusicAzerbaijan.az" tvg-name="Music Azerbaijan" group-title="Azərbaycan",Music Azerbaijan
@@ -160,7 +160,7 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/s
 #EXTINF:-1 tvg-id="HalkTV.tr" tvg-name="Halk TV" tvg-logo="https://i.ibb.co/DYhmg6k/halk-tv.png" group-title="Xəbər və Sənədli",Halk TV
 https://halktv-live.daioncdn.net/halktv/halktv.m3u8
 #EXTINF:-1 tvg-id="HaberGlobal.tr" tvg-name="Haber Global" tvg-logo="https://i.ibb.co/4ZpZWkf/haber-global.png" group-title="Xəbər və Sənədli",Haber Global
-https://tv.ensonhaber.com/haberglobal/haberglobal_720p.m3u8
+https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8
 #EXTINF:-1 tvg-id="TV100.tr" tvg-name="TV100" tvg-logo="https://i.ibb.co/zZnBCWt/tv100.png" group-title="Xəbər və Sənədli",TV100
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tv100hd.m3u8
 #EXTINF:-1 tvg-id="BloombergHT.tr" tvg-name="Bloomberg HT" tvg-logo="https://i.ibb.co/PTNvZkD/bloomberg-ht.png" group-title="Xəbər və Sənədli",Bloomberg HT
@@ -219,7 +219,7 @@ http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8
 http://31.148.5.241/kanal_9/index.m3u8
 #EXTINF:-1 tvg-id="Karusel.ru" tvg-name="Карусель" tvg-logo="https://i.imgur.com/4fFMlVq.png" group-title="Rusiya",Карусель
 http://31.148.5.241/kanal_8/index.m3u8
-#EXTINF:-1 tvg-id="RBK.ru" tvg-name="РБК" tvg-logo="https://i.imgur.com/CwhmJby.png" group-title="Rusiya",РБК
+#EXTINF:-1 tvg-id="RBK.ru" tvg-name="РБК" tvg-logo="https://i.imgur.com/P2Qii5B.png" group-title="Rusiya",РБК
 http://s7.merlive.am/RBK/index.m3u8
 #EXTINF:-1 tvg-id="Izvestia.ru" tvg-name="Известия" tvg-logo="https://i.imgur.com/r5HzA6J.png" group-title="Rusiya",Известия
 http://igi-hls.cdnvideo.ru/igi/igi_tcode/playlist.m3u8
