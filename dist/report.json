@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-11-29T17:33:36.764012+00:00",
+  "generated_at_utc": "2026-11-29T17:36:10.744416+00:00",
   "mode": "ci",
-  "total_entries": 106,
+  "total_entries": 107,
   "dropped_count": 25,
   "dropped": [
     {
@@ -97,7 +97,7 @@
     {
       "group": "Rusiya",
       "name": "Первый канал",
-      "reason": "<urlopen error [Errno 113] No route to host>; <urlopen error timed out>"
+      "reason": "<urlopen error timed out>"
     },
     {
       "group": "Rusiya",
@@ -134,8 +134,8 @@
     "total_unique_channels": 94,
     "matched_epg_channels": 63,
     "written_channel_nodes": 63,
-    "written_programmes": 6862,
-    "epg_gz_bytes": 252101,
+    "written_programmes": 6861,
+    "epg_gz_bytes": 251824,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
