@@ -136,6 +136,14 @@ def parse_m3u(text: str, source_name: str, source_priority: int) -> list[dict[st
     return entries
 
 
+def is_excluded_url(url: str, exclude_urls: set[str], exclude_domains: list[str]) -> bool:
+    """Return True if URL is explicitly excluded or hosted on an excluded domain."""
+    if url in exclude_urls:
+        return True
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return any(host == dom or host.endswith("." + dom) for dom in exclude_domains)
+
+
 def parse_existing_playlist(path: Path) -> dict[str, list[dict[str, Any]]]:
     """Read previously-built dist/playlist.m3u keyed by tvg-id for CI geo_protected fallback."""
     if not path.exists():
@@ -721,6 +729,8 @@ def main() -> int:
     sources_cfg = json.loads((CONFIG_DIR / "sources.json").read_text(encoding="utf-8"))
     channels_cfg = json.loads((CONFIG_DIR / "channels.json").read_text(encoding="utf-8"))
     epg_url = args.epg_url or sources_cfg["target_epg_url"]
+    exclude_urls = set(channels_cfg.get("exclude_urls", []))
+    exclude_domains = [d.lower().lstrip(".") for d in channels_cfg.get("exclude_domains", [])]
 
     if args.epg_only:
         playlist_path = DIST_DIR / "playlist.m3u"
@@ -729,6 +739,8 @@ def main() -> int:
         curated_by_id = {ch["id"]: ch for ch in channels_cfg["channels"]}
         final_entries: list[dict[str, Any]] = []
         for entry in parse_m3u(playlist_path.read_text(encoding="utf-8"), "existing_dist", 100):
+            if is_excluded_url(entry["url"], exclude_urls, exclude_domains):
+                continue
             cid = entry["tvg_id"]
             cfg = curated_by_id.get(cid, {})
             final_entries.append({
@@ -776,10 +788,9 @@ def main() -> int:
     print(f"Mode={args.mode}, ffmpeg={ffmpeg_bin or 'NOT FOUND'}, ffprobe={ffprobe_bin or 'NOT FOUND'}")
 
     prev_dist = parse_existing_playlist(DIST_DIR / "playlist.m3u") if args.mode == "ci" else {}
-    exclude_urls = set(channels_cfg.get("exclude_urls", []))
-    if exclude_urls and prev_dist:
+    if (exclude_urls or exclude_domains) and prev_dist:
         prev_dist = {
-            cid: [p for p in plist if p["url"] not in exclude_urls]
+            cid: [p for p in plist if not is_excluded_url(p["url"], exclude_urls, exclude_domains)]
             for cid, plist in prev_dist.items()
         }
         prev_dist = {cid: plist for cid, plist in prev_dist.items() if plist}
@@ -811,7 +822,7 @@ def main() -> int:
     extra_az_candidates: dict[str, list[dict[str, Any]]] = {}
 
     for entry in all_entries:
-        if entry["url"] in exclude_urls:
+        if is_excluded_url(entry["url"], exclude_urls, exclude_domains):
             continue
         idx = match_candidate_to_curated(entry, by_id, by_norm)
         if idx is not None:
@@ -824,7 +835,7 @@ def main() -> int:
 
     for idx, ch in enumerate(curated_list):
         for ex_url in ch.get("extra_urls", []):
-            if ex_url in exclude_urls:
+            if is_excluded_url(ex_url, exclude_urls, exclude_domains):
                 continue
             curated_candidates[idx].append({
                 "source": "curated_fallback",

@@ -17,6 +17,9 @@
     "https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8",
     "https://tele1-live.ercdn.net/tele1/tele1.m3u8"
   ],
+  "exclude_domains": [
+    "cinerama.uz"
+  ],
   "channels": [
     {
       "id": "AzTV.az",
@@ -785,7 +788,10 @@
       "group": "Rusiya",
       "aliases": ["Россия 24", "Россия-24", "Russia 24", "Russia24.ru"],
       "epg_candidates": [["iptvx_lite", "rossia-24"], ["iptv_epg_ru", "Россия24.ru"]],
-      "extra_urls": ["https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8"],
+      "extra_urls": [
+        "https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8",
+        "http://31.148.5.241/kanal_7/index.m3u8"
+      ],
       "max_streams": 2,
       "geo_protected": false
     },
@@ -876,6 +882,7 @@
       "group": "Rusiya",
       "aliases": ["МИР 24", "Мир 24", "Mir 24", "Mir24.ru"],
       "epg_candidates": [["iptvx_lite", "mir-24"], ["iptv_epg_ru", "МИР24.ru"]],
+      "extra_urls": ["http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },
@@ -930,6 +937,7 @@
       "group": "Rusiya",
       "aliases": ["Муз-ТВ", "Муз ТВ", "МузТВ", "Muz TV", "MuzTV.ru"],
       "epg_candidates": [["iptvx_lite", "muztv"], ["iptv_epg_ru", "МУЗ.ru"]],
+      "extra_urls": ["http://31.148.5.241/kanal_20/index.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },
