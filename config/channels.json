@@ -18,7 +18,12 @@
     "https://tele1-live.ercdn.net/tele1/tele1.m3u8"
   ],
   "exclude_domains": [
-    "cinerama.uz"
+    "cinerama.uz",
+    "smotrim.ru"
+  ],
+  "prefer_http_hosts": [
+    "edge-rs-01.maksnet.tv",
+    "live.duhnet.tv"
   ],
   "channels": [
     {
@@ -331,6 +336,7 @@
       "group": "İdman",
       "aliases": ["Матч ТВ", "Матч!", "Match TV", "Match! TV", "Match.ru", "MatchTV.ru"],
       "epg_candidates": [["iptvx_lite", "match-tv"], ["iptv_epg_ru", "МАТЧ!.ru"], ["iptv_epg_ru", "МАТЧ!HD.ru"]],
+      "extra_urls": ["http://31.148.5.241/kanal_3/index.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -743,6 +749,7 @@
       "group": "Rusiya",
       "aliases": ["Первый канал", "Первый канал HD", "Channel One", "ChannelOne.ru", "PerviyKanal.ru"],
       "epg_candidates": [["iptvx_lite", "pervy"], ["iptv_epg_ru", "Первыйканал.ru"], ["iptv_epg_ru", "ПервыйканалHD.ru"]],
+      "extra_urls": ["http://31.148.5.241/kanal_1/index.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -752,6 +759,7 @@
       "group": "Rusiya",
       "aliases": ["Россия 1", "Россия-1", "Россия 1 HD", "Russia 1", "Russia1.ru"],
       "epg_candidates": [["iptvx_lite", "rossia1"], ["iptv_epg_ru", "Россия1.ru"], ["iptv_epg_ru", "Россия1HD.ru"]],
+      "extra_urls": ["http://31.148.5.241/kanal_2/index.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -761,6 +769,7 @@
       "group": "Rusiya",
       "aliases": ["НТВ", "НТВ HD", "NTV", "NTV.ru"],
       "epg_candidates": [["iptvx_lite", "ntv"], ["iptv_epg_ru", "НТВ.ru"]],
+      "extra_urls": ["http://31.148.5.241/kanal_4/index.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -770,6 +779,7 @@
       "group": "Rusiya",
       "aliases": ["Пятый канал", "5 канал", "5 Kanal", "5Kanal.ru"],
       "epg_candidates": [["iptvx_lite", "5kanal-ru"], ["iptv_epg_ru", "ПятыйКанал.ru"]],
+      "extra_urls": ["http://31.148.5.241/kanal_5/index.m3u8"],
       "max_streams": 1,
       "geo_protected": true
     },
@@ -779,6 +789,7 @@
       "group": "Rusiya",
       "aliases": ["Россия-Культура", "Россия К", "Культура", "Russia K", "RussiaK.ru"],
       "epg_candidates": [["iptvx_lite", "kultura"], ["iptv_epg_ru", "РоссияК.ru"]],
+      "extra_urls": ["http://31.148.5.241/kanal_6/index.m3u8"],
       "max_streams": 1,
       "geo_protected": true
     },
@@ -788,11 +799,8 @@
       "group": "Rusiya",
       "aliases": ["Россия 24", "Россия-24", "Russia 24", "Russia24.ru"],
       "epg_candidates": [["iptvx_lite", "rossia-24"], ["iptv_epg_ru", "Россия24.ru"]],
-      "extra_urls": [
-        "https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8",
-        "http://31.148.5.241/kanal_7/index.m3u8"
-      ],
-      "max_streams": 2,
+      "extra_urls": ["http://31.148.5.241/kanal_7/index.m3u8"],
+      "max_streams": 1,
       "geo_protected": false
     },
     {
@@ -901,6 +909,7 @@
       "group": "Rusiya",
       "aliases": ["Карусель", "Karusel", "Karusel.ru"],
       "epg_candidates": [["iptvx_lite", "karusel"], ["iptv_epg_ru", "Карусель.ru"]],
+      "extra_urls": ["http://31.148.5.241/kanal_8/index.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },

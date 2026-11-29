@@ -144,6 +144,14 @@ def is_excluded_url(url: str, exclude_urls: set[str], exclude_domains: list[str]
     return any(host == dom or host.endswith("." + dom) for dom in exclude_domains)
 
 
+def maybe_downgrade_http(url: str, prefer_http_hosts: set[str]) -> str:
+    """Downgrade https:// to http:// for hosts using post-2019 Root CAs unsupported on Android 9."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme.lower() == "https" and (parts.hostname or "").lower() in prefer_http_hosts:
+        return urllib.parse.urlunsplit(("http", parts.netloc, parts.path, parts.query, parts.fragment))
+    return url
+
+
 def parse_existing_playlist(path: Path) -> dict[str, list[dict[str, Any]]]:
     """Read previously-built dist/playlist.m3u keyed by tvg-id for CI geo_protected fallback."""
     if not path.exists():
@@ -731,6 +739,7 @@ def main() -> int:
     epg_url = args.epg_url or sources_cfg["target_epg_url"]
     exclude_urls = set(channels_cfg.get("exclude_urls", []))
     exclude_domains = [d.lower().lstrip(".") for d in channels_cfg.get("exclude_domains", [])]
+    prefer_http_hosts = {h.lower() for h in channels_cfg.get("prefer_http_hosts", [])}
 
     if args.epg_only:
         playlist_path = DIST_DIR / "playlist.m3u"
@@ -741,6 +750,7 @@ def main() -> int:
         for entry in parse_m3u(playlist_path.read_text(encoding="utf-8"), "existing_dist", 100):
             if is_excluded_url(entry["url"], exclude_urls, exclude_domains):
                 continue
+            entry_url = maybe_downgrade_http(entry["url"], prefer_http_hosts)
             cid = entry["tvg_id"]
             cfg = curated_by_id.get(cid, {})
             final_entries.append({
@@ -754,7 +764,7 @@ def main() -> int:
                 "logo": entry.get("tvg_logo", ""),
                 "user_agent": entry.get("user_agent", ""),
                 "referrer": entry.get("referrer", ""),
-                "url": entry["url"],
+                "url": entry_url,
                 "source": "existing_dist",
                 "height": 0,
                 "latency_ms": 0,
@@ -788,12 +798,17 @@ def main() -> int:
     print(f"Mode={args.mode}, ffmpeg={ffmpeg_bin or 'NOT FOUND'}, ffprobe={ffprobe_bin or 'NOT FOUND'}")
 
     prev_dist = parse_existing_playlist(DIST_DIR / "playlist.m3u") if args.mode == "ci" else {}
-    if (exclude_urls or exclude_domains) and prev_dist:
-        prev_dist = {
-            cid: [p for p in plist if not is_excluded_url(p["url"], exclude_urls, exclude_domains)]
-            for cid, plist in prev_dist.items()
-        }
-        prev_dist = {cid: plist for cid, plist in prev_dist.items() if plist}
+    if prev_dist:
+        cleaned_prev: dict[str, list[dict[str, Any]]] = {}
+        for cid, plist in prev_dist.items():
+            kept = []
+            for p in plist:
+                if is_excluded_url(p["url"], exclude_urls, exclude_domains):
+                    continue
+                kept.append({**p, "url": maybe_downgrade_http(p["url"], prefer_http_hosts)})
+            if kept:
+                cleaned_prev[cid] = kept
+        prev_dist = cleaned_prev
     prev_total = sum(len(v) for v in prev_dist.values())
 
     # 1. Download all upstream M3U sources
@@ -824,6 +839,7 @@ def main() -> int:
     for entry in all_entries:
         if is_excluded_url(entry["url"], exclude_urls, exclude_domains):
             continue
+        entry["url"] = maybe_downgrade_http(entry["url"], prefer_http_hosts)
         idx = match_candidate_to_curated(entry, by_id, by_norm)
         if idx is not None:
             curated_candidates[idx].append(entry)
@@ -837,6 +853,7 @@ def main() -> int:
         for ex_url in ch.get("extra_urls", []):
             if is_excluded_url(ex_url, exclude_urls, exclude_domains):
                 continue
+            ex_url = maybe_downgrade_http(ex_url, prefer_http_hosts)
             curated_candidates[idx].append({
                 "source": "curated_fallback",
                 "source_priority": 70,
