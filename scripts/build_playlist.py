@@ -14,8 +14,10 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -147,8 +149,47 @@ def parse_existing_playlist(path: Path) -> dict[str, list[dict[str, Any]]]:
     return by_id
 
 
-def ffprobe_stream(url: str, ua: str, referer: str, timeout: int, ffprobe_bin: str) -> tuple[bool, int, str]:
-    """Run ffprobe to confirm a live decodable video stream and measure height."""
+_HOST_LOCK = threading.Lock()
+_HOST_SEMS: dict[str, threading.Semaphore] = {}
+
+
+def get_host_semaphore(url: str) -> threading.Semaphore:
+    """Limit concurrent probes to the same host/IP to avoid connection resets."""
+    host = (urllib.parse.urlsplit(url).hostname or "_default").lower()
+    with _HOST_LOCK:
+        sem = _HOST_SEMS.get(host)
+        if sem is None:
+            sem = threading.Semaphore(1)
+            _HOST_SEMS[host] = sem
+        return sem
+
+
+def resolve_hls_probe_target(final_url: str, body: str) -> tuple[str, bool]:
+    """Pick a single best variant URI from an HLS master playlist for fast probing."""
+    if "#EXT-X-STREAM-INF" not in body:
+        return final_url, False
+    has_ext_audio = "#EXT-X-MEDIA:TYPE=AUDIO" in body
+    variants: list[tuple[int, int, str]] = []
+    lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    for idx, line in enumerate(lines):
+        if line.startswith("#EXT-X-STREAM-INF:"):
+            res_m = re.search(r"RESOLUTION=\d+x(\d+)", line)
+            bw_m = re.search(r"BANDWIDTH=(\d+)", line)
+            h = int(res_m.group(1)) if res_m else 0
+            bw = int(bw_m.group(1)) if bw_m else 0
+            if idx + 1 < len(lines) and not lines[idx + 1].startswith("#"):
+                vurl = urllib.parse.urljoin(final_url, lines[idx + 1])
+                variants.append((h, bw, vurl))
+    if not variants:
+        return final_url, has_ext_audio
+    capped = [v for v in variants if v[0] <= 1920]
+    pool = capped if capped else variants
+    pool.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return pool[0][2], has_ext_audio
+
+
+def ffprobe_stream(url: str, ua: str, referer: str, timeout: int, ffprobe_bin: str) -> tuple[bool, int, bool, str]:
+    """Fallback ffprobe check when ffmpeg is unavailable."""
     cmd = [ffprobe_bin, "-v", "error", "-user_agent", ua]
     if referer:
         cmd.extend(["-headers", f"Referer: {referer}\r\n"])
@@ -167,39 +208,95 @@ def ffprobe_stream(url: str, ua: str, referer: str, timeout: int, ffprobe_bin: s
             check=False,
         )
     except subprocess.TimeoutExpired:
-        return False, 0, "ffprobe_timeout"
+        return False, 0, False, "ffprobe_timeout"
     except Exception as exc:
-        return False, 0, f"ffprobe_err:{exc}"
+        return False, 0, False, f"ffprobe_err:{exc}"
 
     if proc.returncode != 0:
         err = (proc.stderr or "").strip().splitlines()
-        return False, 0, f"ffprobe_fail:{err[-1][:80] if err else proc.returncode}"
+        return False, 0, False, f"ffprobe_fail:{err[-1][:80] if err else proc.returncode}"
 
     try:
         data = json.loads(proc.stdout or "{}")
     except json.JSONDecodeError:
-        return False, 0, "ffprobe_bad_json"
+        return False, 0, False, "ffprobe_bad_json"
 
     streams = data.get("streams") or []
     best_h = 0
     has_video = False
+    has_audio = False
     for st in streams:
         if st.get("codec_type") == "video":
             has_video = True
             h = int(st.get("height") or 0)
             if h > best_h:
                 best_h = h
+        elif st.get("codec_type") == "audio":
+            has_audio = True
     if not has_video:
-        return False, 0, "no_video_stream"
-    return True, best_h, "ok"
+        return False, 0, False, "no_video_stream"
+    return True, best_h, has_audio, "ok"
+
+
+def ffmpeg_decode_probe(
+    probe_url: str,
+    ua: str,
+    referer: str,
+    timeout: int,
+    ffmpeg_bin: str,
+    master_has_ext_audio: bool,
+) -> tuple[bool, int, bool, str]:
+    """Decode a few frames via ffmpeg to confirm playable video and audio."""
+    cmd = [ffmpeg_bin, "-v", "info", "-user_agent", ua]
+    if referer:
+        cmd.extend(["-headers", f"Referer: {referer}\r\n"])
+    cmd.extend([
+        "-rw_timeout", str(timeout * 1_000_000),
+        "-probesize", "1000000",
+        "-analyzeduration", "2000000",
+        "-i", probe_url,
+        "-frames:v", "10",
+        "-f", "null",
+        "-",
+    ])
+    try:
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=timeout + 5,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return False, 0, False, "ffmpeg_timeout"
+    except Exception as exc:
+        return False, 0, False, f"ffmpeg_err:{exc}"
+
+    stderr = proc.stderr or ""
+    if proc.returncode != 0:
+        err = [ln.strip() for ln in stderr.splitlines() if ln.strip()]
+        msg = err[-1][:90] if err else str(proc.returncode)
+        return False, 0, False, f"ffmpeg_fail:{msg}"
+
+    best_h = 0
+    for m in re.finditer(r"Video:\s*[^\n]*?(\d{2,4})x(\d{2,4})", stderr):
+        h = int(m.group(2))
+        if h > best_h:
+            best_h = h
+    if best_h == 0 and "Video:" not in stderr:
+        return False, 0, False, "no_video_stream"
+
+    has_audio = bool(re.search(r"Audio:\s*", stderr)) or master_has_ext_audio
+    return True, best_h, has_audio, "ok"
 
 
 def probe_stream(
     candidate: dict[str, Any],
     timeout: int,
+    ffmpeg_bin: str | None,
     ffprobe_bin: str | None,
 ) -> dict[str, Any]:
-    """Probe candidate URL via HTTP first, then ffprobe."""
+    """Probe candidate URL via HTTP first, then decode check."""
     url = candidate["url"]
     ua = candidate.get("user_agent") or DEFAULT_UA
     ref = candidate.get("referrer") or ""
@@ -207,50 +304,70 @@ def probe_stream(
     if ref:
         headers["Referer"] = ref
 
-    t0 = time.monotonic()
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            status = getattr(resp, "status", 200)
-            ctype = (resp.headers.get("Content-Type") or "").lower()
-            sample = resp.read(8192)
-    except urllib.error.HTTPError as exc:
+    with get_host_semaphore(url):
+        t0 = time.monotonic()
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                status = getattr(resp, "status", 200)
+                final_url = resp.geturl()
+                ctype = (resp.headers.get("Content-Type") or "").lower()
+                sample = resp.read(65536)
+        except urllib.error.HTTPError as exc:
+            latency_ms = int((time.monotonic() - t0) * 1000)
+            if exc.code in (401, 403, 451):
+                return {**candidate, "status": "geo_blocked", "http_code": exc.code, "height": 0, "has_audio": False, "latency_ms": latency_ms, "reason": f"http_{exc.code}"}
+            return {**candidate, "status": "dead", "http_code": exc.code, "height": 0, "has_audio": False, "latency_ms": latency_ms, "reason": f"http_{exc.code}"}
+        except Exception as exc:
+            latency_ms = int((time.monotonic() - t0) * 1000)
+            msg = str(exc)
+            st = "timeout" if "timed out" in msg.lower() else "dead"
+            return {**candidate, "status": st, "http_code": 0, "height": 0, "has_audio": False, "latency_ms": latency_ms, "reason": msg[:90]}
+
+        if status >= 400:
+            latency_ms = int((time.monotonic() - t0) * 1000)
+            return {**candidate, "status": "dead", "http_code": status, "height": 0, "has_audio": False, "latency_ms": latency_ms, "reason": f"http_{status}"}
+
+        sample_txt = sample.decode("utf-8", errors="ignore")
+        is_hls = "#EXTM3U" in sample_txt or ".m3u8" in url.lower() or "mpegurl" in ctype
+        is_av = any(x in ctype for x in ("video/", "application/octet-stream", "mp2t", "dash+xml"))
+
+        if not (is_hls or is_av):
+            latency_ms = int((time.monotonic() - t0) * 1000)
+            return {**candidate, "status": "dead", "http_code": status, "height": 0, "has_audio": False, "latency_ms": latency_ms, "reason": f"unexpected_ctype:{ctype}"}
+
+        probe_url = final_url
+        master_has_ext_audio = False
+        if is_hls:
+            probe_url, master_has_ext_audio = resolve_hls_probe_target(final_url, sample_txt)
+
+        media_timeout = timeout + 6 if ffmpeg_bin else min(timeout + 4, 12)
+        if ffmpeg_bin:
+            ok, height, has_audio, reason = ffmpeg_decode_probe(
+                probe_url, ua, ref, timeout=media_timeout, ffmpeg_bin=ffmpeg_bin, master_has_ext_audio=master_has_ext_audio
+            )
+        elif ffprobe_bin:
+            ok, height, has_audio, reason = ffprobe_stream(
+                probe_url, ua, ref, timeout=media_timeout, ffprobe_bin=ffprobe_bin
+            )
+            has_audio = has_audio or master_has_ext_audio
+        else:
+            ok, height, has_audio, reason = True, 0, True, "ok_http_only"
+
         latency_ms = int((time.monotonic() - t0) * 1000)
-        if exc.code in (401, 403, 451):
-            return {**candidate, "status": "geo_blocked", "http_code": exc.code, "height": 0, "latency_ms": latency_ms, "reason": f"http_{exc.code}"}
-        return {**candidate, "status": "dead", "http_code": exc.code, "height": 0, "latency_ms": latency_ms, "reason": f"http_{exc.code}"}
-    except Exception as exc:
-        latency_ms = int((time.monotonic() - t0) * 1000)
-        msg = str(exc)
-        st = "timeout" if "timed out" in msg.lower() else "dead"
-        return {**candidate, "status": st, "http_code": 0, "height": 0, "latency_ms": latency_ms, "reason": msg[:90]}
-
-    latency_ms = int((time.monotonic() - t0) * 1000)
-    if status >= 400:
-        return {**candidate, "status": "dead", "http_code": status, "height": 0, "latency_ms": latency_ms, "reason": f"http_{status}"}
-
-    sample_txt = sample.decode("utf-8", errors="ignore")
-    is_hls = "#EXTM3U" in sample_txt or ".m3u8" in url.lower() or "mpegurl" in ctype
-    is_av = any(x in ctype for x in ("video/", "application/octet-stream", "mp2t", "dash+xml"))
-
-    if not (is_hls or is_av):
-        return {**candidate, "status": "dead", "http_code": status, "height": 0, "latency_ms": latency_ms, "reason": f"unexpected_ctype:{ctype}"}
-
-    if ffprobe_bin:
-        ok, height, reason = ffprobe_stream(url, ua, ref, timeout=min(timeout + 2, 10), ffprobe_bin=ffprobe_bin)
         if not ok:
-            if "403" in reason or "451" in reason:
-                return {**candidate, "status": "geo_blocked", "http_code": status, "height": 0, "latency_ms": latency_ms, "reason": reason}
-            return {**candidate, "status": "dead", "http_code": status, "height": 0, "latency_ms": latency_ms, "reason": reason}
-    else:
-        height = 0
-        reason = "ok_http_only"
+            if "403" in reason or "451" in reason or "401" in reason:
+                return {**candidate, "status": "geo_blocked", "http_code": status, "height": 0, "has_audio": False, "latency_ms": latency_ms, "reason": reason}
+            if "timeout" in reason.lower():
+                return {**candidate, "status": "timeout", "http_code": status, "height": 0, "has_audio": False, "latency_ms": latency_ms, "reason": reason}
+            return {**candidate, "status": "dead", "http_code": status, "height": 0, "has_audio": False, "latency_ms": latency_ms, "reason": reason}
 
     return {
         **candidate,
         "status": "live",
         "http_code": status,
         "height": height,
+        "has_audio": has_audio,
         "latency_ms": latency_ms,
         "reason": reason,
     }
@@ -311,10 +428,10 @@ def pick_best_streams(
     max_streams: int,
     used_urls: set[str],
 ) -> list[dict[str, Any]]:
-    live = [p for p in probed if p.get("status") == "live" and p["url"] not in used_urls]
+    live = [p for p in probed if p.get("status") == "live" and p.get("has_audio", True) is True and p["url"] not in used_urls]
     non_247 = [p for p in live if not p.get("not_24_7")]
     pool = non_247 if non_247 else live
-    pool.sort(key=lambda x: (-int(x.get("height") or 0), int(x.get("latency_ms") or 99999), -int(x.get("source_priority") or 0)))
+    pool.sort(key=lambda x: (-min(int(x.get("height") or 0), 1080), int(x.get("latency_ms") or 99999), -int(x.get("source_priority") or 0)))
 
     picked: list[dict[str, Any]] = []
     for item in pool:
@@ -654,10 +771,19 @@ def main() -> int:
         )
         return 0
 
+    ffmpeg_bin = shutil.which("ffmpeg")
     ffprobe_bin = shutil.which("ffprobe")
-    print(f"Mode={args.mode}, ffprobe={ffprobe_bin or 'NOT FOUND'}")
+    print(f"Mode={args.mode}, ffmpeg={ffmpeg_bin or 'NOT FOUND'}, ffprobe={ffprobe_bin or 'NOT FOUND'}")
 
     prev_dist = parse_existing_playlist(DIST_DIR / "playlist.m3u") if args.mode == "ci" else {}
+    exclude_urls = set(channels_cfg.get("exclude_urls", []))
+    if exclude_urls and prev_dist:
+        prev_dist = {
+            cid: [p for p in plist if p["url"] not in exclude_urls]
+            for cid, plist in prev_dist.items()
+        }
+        prev_dist = {cid: plist for cid, plist in prev_dist.items() if plist}
+    prev_total = sum(len(v) for v in prev_dist.values())
 
     # 1. Download all upstream M3U sources
     all_entries: list[dict[str, Any]] = []
@@ -685,6 +811,8 @@ def main() -> int:
     extra_az_candidates: dict[str, list[dict[str, Any]]] = {}
 
     for entry in all_entries:
+        if entry["url"] in exclude_urls:
+            continue
         idx = match_candidate_to_curated(entry, by_id, by_norm)
         if idx is not None:
             curated_candidates[idx].append(entry)
@@ -694,7 +822,26 @@ def main() -> int:
             if ekey:
                 extra_az_candidates.setdefault(ekey, []).append(entry)
 
-    # Deduplicate candidate URLs to probe (only those matched to curated or extra AZ!)
+    for idx, ch in enumerate(curated_list):
+        for ex_url in ch.get("extra_urls", []):
+            if ex_url in exclude_urls:
+                continue
+            curated_candidates[idx].append({
+                "source": "curated_fallback",
+                "source_priority": 70,
+                "raw_title": ch["name"],
+                "tvg_id": ch["id"],
+                "tvg_name": ch["name"],
+                "tvg_logo": "",
+                "group_title": ch["group"],
+                "user_agent": "",
+                "referrer": "",
+                "not_24_7": False,
+                "geo_tagged": bool(ch.get("geo_protected")),
+                "url": ex_url,
+            })
+
+    # Deduplicate candidate URLs to probe (curated + extra AZ + previous dist in CI mode)
     probe_targets: dict[str, dict[str, Any]] = {}
     for cands in curated_candidates.values():
         for c in cands:
@@ -702,17 +849,20 @@ def main() -> int:
     for cands in extra_az_candidates.values():
         for c in cands:
             probe_targets.setdefault(c["url"], c)
+    for prev_list in prev_dist.values():
+        for prev in prev_list:
+            probe_targets.setdefault(prev["url"], prev)
 
     print(f"Probing {len(probe_targets)} unique candidate stream URLs with {args.workers} workers...")
     probed_by_url: dict[str, dict[str, Any]] = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(probe_stream, c, args.timeout, ffprobe_bin): url for url, c in probe_targets.items()}
+        futures = {pool.submit(probe_stream, c, args.timeout, ffmpeg_bin, ffprobe_bin): url for url, c in probe_targets.items()}
         for fut in concurrent.futures.as_completed(futures):
             url = futures[fut]
             try:
                 probed_by_url[url] = fut.result()
             except Exception as exc:
-                probed_by_url[url] = {**probe_targets[url], "status": "dead", "height": 0, "latency_ms": 99999, "reason": str(exc)}
+                probed_by_url[url] = {**probe_targets[url], "status": "dead", "height": 0, "has_audio": False, "latency_ms": 99999, "reason": str(exc)}
 
     logos_map = load_logos_map(sources_cfg["logos_api_url"])
 
@@ -723,21 +873,34 @@ def main() -> int:
 
     def resolve_logo(ch_id: str, cands: list[dict[str, Any]]) -> str:
         for c in cands:
-            if c.get("tvg_logo"):
-                return c["tvg_logo"]
+            logo_url = (c.get("tvg_logo") or "").strip()
+            if logo_url and not urllib.parse.urlsplit(logo_url).path.lower().endswith(".svg"):
+                return logo_url
         return logos_map.get(strip_at_suffix(ch_id), "")
+
+    def is_hard_removed(probe_res: dict[str, Any] | None) -> bool:
+        if not probe_res:
+            return False
+        return probe_res.get("reason") in ("http_404", "http_410")
 
     for idx, ch in enumerate(curated_list):
         cands = curated_candidates[idx]
         probed_list = [probed_by_url[c["url"]] for c in cands if c["url"] in probed_by_url]
-        picked = pick_best_streams(probed_list, int(ch.get("max_streams", 1)), used_urls)
+        max_streams = int(ch.get("max_streams", 1))
+        live_picked = pick_best_streams(probed_list, max_streams, set(used_urls))
 
-        # CI fallback for geo_protected channels blocked from US runner
-        if not picked and args.mode == "ci" and ch.get("geo_protected") and ch["id"] in prev_dist:
-            saw_geo = any(p.get("status") in ("geo_blocked", "timeout") for p in probed_list) or not probed_list
-            if saw_geo:
-                for prev in prev_dist[ch["id"]]:
-                    if prev["url"] not in used_urls:
+        picked: list[dict[str, Any]] = []
+        if args.mode == "ci" and ch["id"] in prev_dist:
+            prev_list = prev_dist[ch["id"]]
+            if ch.get("geo_protected"):
+                # Keep previously working geo-protected streams ahead of US-reachable fallbacks unless 404/410
+                for prev in prev_list:
+                    pr = probed_by_url.get(prev["url"])
+                    if pr and pr.get("status") == "live" and pr.get("has_audio", True):
+                        if prev["url"] not in used_urls:
+                            used_urls.add(prev["url"])
+                            picked.append(pr)
+                    elif not is_hard_removed(pr) and prev["url"] not in used_urls:
                         used_urls.add(prev["url"])
                         picked.append({
                             **prev,
@@ -746,8 +909,41 @@ def main() -> int:
                             "latency_ms": 0,
                             "status": "preserved",
                         })
-                        if len(picked) >= int(ch.get("max_streams", 1)):
-                            break
+                    if len(picked) >= max_streams:
+                        break
+                for lp in live_picked:
+                    if len(picked) >= max_streams:
+                        break
+                    if lp["url"] not in used_urls:
+                        used_urls.add(lp["url"])
+                        picked.append(lp)
+            else:
+                for lp in live_picked:
+                    if lp["url"] not in used_urls:
+                        used_urls.add(lp["url"])
+                        picked.append(lp)
+                if not picked:
+                    should_preserve = ch["group"] in ("Azərbaycan", "İdman", "Rusiya") or any(
+                        not is_hard_removed(probed_by_url.get(prev["url"])) for prev in prev_list
+                    )
+                    if should_preserve:
+                        for prev in prev_list:
+                            if not is_hard_removed(probed_by_url.get(prev["url"])) and prev["url"] not in used_urls:
+                                used_urls.add(prev["url"])
+                                picked.append({
+                                    **prev,
+                                    "source": "ci_geo_preserved",
+                                    "height": 0,
+                                    "latency_ms": 0,
+                                    "status": "preserved",
+                                })
+                                if len(picked) >= max_streams:
+                                    break
+        else:
+            for lp in live_picked:
+                if lp["url"] not in used_urls:
+                    used_urls.add(lp["url"])
+                    picked.append(lp)
 
         if not picked:
             reasons = sorted({p.get("reason", "no_match") for p in probed_list}) or ["no_upstream_match"]
@@ -765,7 +961,7 @@ def main() -> int:
                 "aliases": ch.get("aliases", []),
                 "epg_candidates": ch.get("epg_candidates", []),
                 "disable_epg_fuzzy": bool(ch.get("disable_epg_fuzzy", False)),
-                "logo": logo or p.get("tvg_logo", ""),
+                "logo": logo or resolve_logo(ch["id"], [p]),
                 "user_agent": p.get("user_agent", ""),
                 "referrer": p.get("referrer", ""),
                 "url": p["url"],
@@ -775,6 +971,8 @@ def main() -> int:
             })
 
     # Auto-include extra verified live 24/7 AZ channels
+    curated_ids = {ch["id"] for ch in curated_list}
+    emitted_ids = {e["id"] for e in final_entries}
     for ekey, cands in sorted(extra_az_candidates.items()):
         probed_list = [probed_by_url[c["url"]] for c in cands if c["url"] in probed_by_url]
         picked = pick_best_streams(probed_list, 1, used_urls)
@@ -784,6 +982,7 @@ def main() -> int:
         raw_id = strip_at_suffix(p.get("tvg_id") or "") or f"extra-{ekey}.az"
         dname = clean_display_name(p.get("raw_title") or p.get("tvg_name") or raw_id)
         logo = resolve_logo(raw_id, [p] + cands)
+        emitted_ids.add(raw_id)
         final_entries.append({
             "id": raw_id,
             "name": dname,
@@ -799,6 +998,38 @@ def main() -> int:
             "height": p.get("height", 0),
             "latency_ms": p.get("latency_ms", 0),
         })
+
+    if args.mode == "ci" and prev_dist:
+        for tid, prev_list in prev_dist.items():
+            if tid in curated_ids or tid in emitted_ids:
+                continue
+            az_prev = [p for p in prev_list if p.get("group_title") == "Azərbaycan"]
+            if not az_prev:
+                continue
+            prev = az_prev[0]
+            if not is_hard_removed(probed_by_url.get(prev["url"])) and prev["url"] not in used_urls:
+                used_urls.add(prev["url"])
+                emitted_ids.add(tid)
+                dname = clean_display_name(prev.get("raw_title") or prev.get("tvg_name") or tid)
+                final_entries.append({
+                    "id": tid,
+                    "name": dname,
+                    "display_name": dname,
+                    "group": "Azərbaycan",
+                    "aliases": [dname, tid],
+                    "epg_candidates": [],
+                    "logo": resolve_logo(tid, [prev]),
+                    "user_agent": prev.get("user_agent", ""),
+                    "referrer": prev.get("referrer", ""),
+                    "url": prev["url"],
+                    "source": "ci_geo_preserved",
+                    "height": 0,
+                    "latency_ms": 0,
+                })
+
+    if args.mode == "ci" and prev_total > 0 and len(final_entries) < int(prev_total * 0.7):
+        print(f"[ERROR] Catastrophic drop in CI mode: {len(final_entries)} < 70% of previous {prev_total}. Aborting without overwriting dist/.")
+        return 1
 
     # Sort final entries strictly by configured group_order while preserving per-group insertion order
     group_rank = {g: i for i, g in enumerate(channels_cfg["group_order"])}

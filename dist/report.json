@@ -1,19 +1,9 @@
 {
-  "generated_at_utc": "2026-11-29T15:33:53.736701+00:00",
+  "generated_at_utc": "2026-11-29T17:16:09.057140+00:00",
   "mode": "local",
-  "total_entries": 82,
-  "dropped_count": 43,
+  "total_entries": 106,
+  "dropped_count": 24,
   "dropped": [
-    {
-      "group": "Azərbaycan",
-      "name": "Xəzər TV",
-      "reason": "ffprobe_timeout"
-    },
-    {
-      "group": "Azərbaycan",
-      "name": "ARB",
-      "reason": "no_upstream_match"
-    },
     {
       "group": "Azərbaycan",
       "name": "CBC AZ",
@@ -45,33 +35,13 @@
       "reason": "unexpected_ctype:text/html; charset=utf-8"
     },
     {
-      "group": "Azərbaycan",
-      "name": "AnewZ TV",
-      "reason": "ffprobe_timeout; http_404"
-    },
-    {
-      "group": "İdman",
-      "name": "İdman TV",
-      "reason": "no_upstream_match"
-    },
-    {
-      "group": "İdman",
-      "name": "TRT Spor",
-      "reason": "<urlopen error [Errno 11002] getaddrinfo failed>; http_403"
-    },
-    {
       "group": "İdman",
       "name": "TRT Spor Yıldız",
-      "reason": "ffprobe_timeout; http_403"
+      "reason": "ffmpeg_timeout; http_403"
     },
     {
       "group": "İdman",
       "name": "TV 8.5",
-      "reason": "http_403"
-    },
-    {
-      "group": "İdman",
-      "name": "beIN Sports Haber",
       "reason": "http_403"
     },
     {
@@ -96,42 +66,12 @@
     },
     {
       "group": "İdman",
-      "name": "Eurosport 1",
-      "reason": "ffprobe_timeout"
-    },
-    {
-      "group": "İdman",
       "name": "Eurosport 2",
-      "reason": "ffprobe_timeout"
-    },
-    {
-      "group": "Türkiyə",
-      "name": "NOW",
-      "reason": "<urlopen error [Errno 11001] getaddrinfo failed>; The read operation timed out; ffprobe_timeout"
-    },
-    {
-      "group": "Türkiyə",
-      "name": "TV8",
-      "reason": "ffprobe_timeout; http_403"
-    },
-    {
-      "group": "Türkiyə",
-      "name": "Kanal 7",
-      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat; ffprobe_timeout"
-    },
-    {
-      "group": "Türkiyə",
-      "name": "TLC",
-      "reason": "http_403"
+      "reason": "ffmpeg_timeout"
     },
     {
       "group": "Türkiyə",
       "name": "TRT 2",
-      "reason": "http_403"
-    },
-    {
-      "group": "Türkiyə",
-      "name": "TRT Çocuk",
       "reason": "http_403"
     },
     {
@@ -141,38 +81,13 @@
     },
     {
       "group": "Türkiyə",
-      "name": "Show Türk",
-      "reason": "ffprobe_fail:https://raw.githubusercontent.com/rideordie16/YouTube/main/ch/showturk.m3u8: Inv; http_404"
-    },
-    {
-      "group": "Türkiyə",
       "name": "ATV Avrupa",
       "reason": "http_403; http_503"
     },
     {
       "group": "Xəbər və Sənədli",
       "name": "TRT Belgesel",
-      "reason": "ffprobe_timeout; http_403"
-    },
-    {
-      "group": "Xəbər və Sənədli",
-      "name": "A Haber",
-      "reason": "<urlopen error [Errno 11001] getaddrinfo failed>; ffprobe_timeout"
-    },
-    {
-      "group": "Xəbər və Sənədli",
-      "name": "TV100",
-      "reason": "<urlopen error [Errno 11001] getaddrinfo failed>"
-    },
-    {
-      "group": "Xəbər və Sənədli",
-      "name": "Ülke TV",
-      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat; <urlopen error timed out>"
-    },
-    {
-      "group": "Xəbər və Sənədli",
-      "name": "TVNET",
-      "reason": "[WinError 10054] An existing connection was forcibly closed by the remote host; http_404"
+      "reason": "ffmpeg_timeout; http_403"
     },
     {
       "group": "Rusiya",
@@ -186,11 +101,6 @@
     },
     {
       "group": "Rusiya",
-      "name": "ТВ-3",
-      "reason": "ffprobe_fail:http://31.148.5.241/kanal_15/index.m3u8: Error number -138 occurred; http_400; http_403"
-    },
-    {
-      "group": "Rusiya",
       "name": "Карусель",
       "reason": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol ("
     },
@@ -198,11 +108,6 @@
       "group": "Rusiya",
       "name": "РБК",
       "reason": "http_403"
-    },
-    {
-      "group": "Rusiya",
-      "name": "Москва 24",
-      "reason": "ffprobe_timeout"
     },
     {
       "group": "Rusiya",
@@ -221,41 +126,54 @@
     }
   ],
   "epg": {
-    "total_unique_channels": 76,
-    "matched_epg_channels": 48,
-    "written_channel_nodes": 48,
-    "written_programmes": 5197,
-    "epg_gz_bytes": 175281,
+    "total_unique_channels": 93,
+    "matched_epg_channels": 63,
+    "written_channel_nodes": 63,
+    "written_programmes": 6871,
+    "epg_gz_bytes": 252175,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
+      "XezerTV.az": "iptvx_lite:xezer",
       "MedeniyyetTV.az": "iptvx_lite:medeniyyet",
       "VostokTV.az": "iptvx_lite:vostok-tv",
+      "IdmanTV.az": "iptvx_lite:idman",
+      "TRTSpor.tr": "iptv_epg_tr:TRTSPOR.tr",
       "ASpor.tr": "iptv_epg_tr:ASpor.tr",
+      "beINSportsHaber.tr": "epgshare_tr1:beIN.SPORTS.HABER.HD.tr",
       "FBTV.tr": "iptv_epg_tr:FBTV.tr",
+      "Eurosport1.tr": "iptv_epg_tr:Eurosport1.tr",
       "TRT1.tr": "iptv_epg_tr:TRT1.tr",
       "ATV.tr": "iptv_epg_tr:ATV.tr",
       "KanalD.tr": "iptv_epg_tr:KanalD.tr",
       "ShowTV.tr": "iptv_epg_tr:ShowTV.tr",
       "StarTV.tr": "iptv_epg_tr:StarTV.tr",
+      "NOWTV.tr": "iptv_epg_tr:NOWTV.tr",
+      "TV8.tr": "iptv_epg_tr:TV8.tr",
+      "Kanal7.tr": "iptv_epg_tr:KANAL7.tr",
       "BeyazTV.tr": "iptv_epg_tr:BEYAZTV.tr",
       "Teve2.tr": "iptv_epg_tr:Teve2.tr",
       "A2.tr": "iptv_epg_tr:A2.tr",
       "360.tr": "iptv_epg_tr:360.tr",
+      "TLC.tr": "iptv_epg_tr:TLC.tr",
       "DMAX.tr": "iptv_epg_tr:DMAX.tr",
       "TRTTurk.tr": "iptv_epg_tr:TRTTURK.tr",
       "TRTAvaz.tr": "iptv_epg_tr:TRTAVAZ.tr",
+      "TRTCocuk.tr": "iptv_epg_tr:TRTÇocuk.tr",
       "TRTMuzik.tr": "iptv_epg_tr:TRTMüzik.tr",
       "TRTHaber.tr": "iptv_epg_tr:TRTHaber.tr",
       "HaberturkTV.tr": "iptv_epg_tr:HABERTURK.tr",
       "NTV.tr": "iptv_epg_tr:NTV.tr",
       "CNNTurk.tr": "iptv_epg_tr:CNNTÜRK.tr",
+      "AHaber.tr": "iptv_epg_tr:AHaber.tr",
       "HalkTV.tr": "iptv_epg_tr:HalkTV.tr",
-      "Tele1.tr": "iptv_epg_tr:TELE1.tr",
       "HaberGlobal.tr": "iptv_epg_tr:HABERGLOBAL.tr",
+      "TV100.tr": "iptv_epg_tr:TV100.tr",
       "BloombergHT.tr": "iptv_epg_tr:BloombergHT.tr",
       "TGRTHaber.tr": "iptv_epg_tr:TGRTHaber.tr",
+      "UlkeTV.tr": "iptv_epg_tr:UlkeTV.tr",
       "24TV.tr": "iptv_epg_tr:KANAL24.tr",
+      "TVNET.tr": "iptv_epg_tr:TVNET.tr",
       "KRTTV.tr": "iptv_epg_tr:KRTTV.tr",
       "TRTWorld.tr": "iptv_epg_tr:TRTWorld.tr",
       "Russia1.ru": "iptvx_lite:rossia1",
@@ -267,12 +185,14 @@
       "STS.ru": "iptvx_lite:sts",
       "TNT.ru": "iptvx_lite:tnt",
       "Domashny.ru": "iptvx_lite:domashny",
+      "TV3.ru": "iptvx_lite:tv3-ru",
       "Pyatnitsa.ru": "iptv_epg_ru:Пятница.ru",
       "Zvezda.ru": "iptvx_lite:zvezda",
       "Mir.ru": "iptvx_lite:mir",
       "Mir24.ru": "iptvx_lite:mir-24",
       "OTR.ru": "iptvx_lite:otr",
       "Izvestia.ru": "iptvx_lite:izvestia",
+      "Moscow24.ru": "iptv_epg_ru:Москва24.ru",
       "MuzTV.ru": "iptvx_lite:muztv",
       "Spas.ru": "iptvx_lite:spas"
     }

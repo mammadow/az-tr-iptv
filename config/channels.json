@@ -13,6 +13,10 @@
       "epg_source": "iptvx_lite"
     }
   ],
+  "exclude_urls": [
+    "https://v2.catcast.tv/content/47437/seg-25409996-v1-a1/index.m3u8",
+    "https://tele1-live.ercdn.net/tele1/tele1.m3u8"
+  ],
   "channels": [
     {
       "id": "AzTV.az",
@@ -48,6 +52,7 @@
       "group": "Azərbaycan",
       "aliases": ["Xəzər TV", "Xezer TV", "Khazar TV", "Xezer", "XezerTV.az"],
       "epg_candidates": [["iptvx_lite", "xezer"]],
+      "extra_urls": ["https://operativmm.az/tvs/xezer/stream/index.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -57,6 +62,7 @@
       "group": "Azərbaycan",
       "aliases": ["ARB", "ARB TV", "ARB.az"],
       "epg_candidates": [["iptvx_lite", "arb"]],
+      "extra_urls": ["http://185.32.44.154/arb/index.m3u8", "https://operativmm.az/tvs/arb/stream/index.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -219,6 +225,7 @@
       "group": "İdman",
       "aliases": ["İdman TV", "Idman TV", "Idman Azerbaycan", "IdmanTV.az"],
       "epg_candidates": [["iptvx_lite", "idman"]],
+      "extra_urls": ["https://operativmm.az/tvs/idman/stream/index.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -228,6 +235,7 @@
       "group": "İdman",
       "aliases": ["TRT Spor", "TRT SPOR", "TRT Spor HD", "TRTSpor.tr", "trt-spor-hd"],
       "epg_candidates": [["iptv_epg_tr", "TRTSPOR.tr"], ["epgshare_tr1", "TRT.SPOR.HD.tr"], ["epgshare_tr1", "TRT.SPOR.tr"]],
+      "extra_urls": ["http://185.32.44.154/trtspor/index.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -246,6 +254,7 @@
       "group": "İdman",
       "aliases": ["A Spor", "A SPOR", "A Spor HD", "ASpor.tr", "a-spor-hd"],
       "epg_candidates": [["iptv_epg_tr", "ASpor.tr"], ["epgshare_tr1", "A.SPOR.HD.tr"], ["epgshare_tr1", "A.SPOR.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/asporhd.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -264,6 +273,7 @@
       "group": "İdman",
       "aliases": ["beIN Sports Haber", "BEIN SPORTS HABER", "beIN SPORTS HABER HD", "beINSportsHaber.tr"],
       "epg_candidates": [["iptv_epg_tr", "beINSPORTSHaber.tr"], ["epgshare_tr1", "beIN.SPORTS.HABER.HD.tr"], ["epgshare_tr1", "Bein.Sports.Haber.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/beinsportshaber.m3u8"],
       "max_streams": 2,
       "geo_protected": false
     },
@@ -354,6 +364,7 @@
       "group": "Türkiyə",
       "aliases": ["ATV", "ATV HD", "TR: ATV HD", "ATV.tr", "atv-hd-tr"],
       "epg_candidates": [["iptv_epg_tr", "ATV.tr"], ["epgshare_tr1", "ATV.HD.tr"], ["iptvx_lite", "atv-hd-tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/atvhd.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -363,6 +374,7 @@
       "group": "Türkiyə",
       "aliases": ["Kanal D", "KANAL D", "Kanal D HD", "KanalD.tr", "kanal-d-hd"],
       "epg_candidates": [["iptv_epg_tr", "KanalD.tr"], ["epgshare_tr1", "KANAL.D.HD.tr"], ["iptvx_lite", "kanal-d-hd"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/kanaldhd.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -372,6 +384,7 @@
       "group": "Türkiyə",
       "aliases": ["Show TV", "Show HD", "SHOW TV", "ShowTV.tr", "show-hd-tr"],
       "epg_candidates": [["iptv_epg_tr", "ShowTV.tr"], ["epgshare_tr1", "SHOW.TV.HD.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/showhd.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -388,8 +401,9 @@
       "id": "NOWTV.tr",
       "name": "NOW",
       "group": "Türkiyə",
-      "aliases": ["NOW", "NOW TV", "Now HD", "FOX", "FOX TV", "NOWTV.tr", "FOX.tr", "fox-hd-tr"],
+      "aliases": ["NOW", "NOW TV", "Now HD", "NOWTV.tr", "NOW.tr", "Fox.tr", "fox-hd-tr"],
       "epg_candidates": [["iptv_epg_tr", "NOWTV.tr"], ["epgshare_tr1", "FOX.HD.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/nowhd.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -399,7 +413,8 @@
       "group": "Türkiyə",
       "aliases": ["TV8", "TV 8", "TV8 HD", "TV8.tr"],
       "epg_candidates": [["iptv_epg_tr", "TV8.tr"], ["epgshare_tr1", "TV8.HD.tr"]],
-      "max_streams": 2,
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tv8hd.m3u8"],
+      "max_streams": 1,
       "geo_protected": true
     },
     {
@@ -408,6 +423,7 @@
       "group": "Türkiyə",
       "aliases": ["Kanal 7", "Kanal 7 HD", "KANAL 7", "Kanal7.tr", "kanal-7-hd-tr"],
       "epg_candidates": [["iptv_epg_tr", "KANAL7.tr"], ["epgshare_tr1", "KANAL.7.HD.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/kanal7hd.m3u8"],
       "max_streams": 2,
       "geo_protected": false
     },
@@ -435,7 +451,8 @@
       "group": "Türkiyə",
       "aliases": ["A2", "A2 TV", "A2 HD", "A2.tr", "A2TV.tr"],
       "epg_candidates": [["iptv_epg_tr", "A2.tr"], ["epgshare_tr1", "A2.HD.tr"]],
-      "max_streams": 1,
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/a2hd.m3u8"],
+      "max_streams": 2,
       "geo_protected": true
     },
     {
@@ -453,6 +470,7 @@
       "group": "Türkiyə",
       "aliases": ["TLC", "TLC Türkiye", "TLC.tr"],
       "epg_candidates": [["iptv_epg_tr", "TLC.tr"], ["epgshare_tr1", "TLC.HD.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tlchd.m3u8"],
       "max_streams": 1,
       "geo_protected": true
     },
@@ -462,6 +480,7 @@
       "group": "Türkiyə",
       "aliases": ["DMAX", "DMAX Türkiye", "DMAX.tr"],
       "epg_candidates": [["iptv_epg_tr", "DMAX.tr"], ["epgshare_tr1", "DMAX.HD.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8"],
       "max_streams": 1,
       "geo_protected": true
     },
@@ -498,6 +517,7 @@
       "group": "Türkiyə",
       "aliases": ["TRT Çocuk", "TRT Cocuk", "TRTCocuk.tr"],
       "epg_candidates": [["iptv_epg_tr", "TRTÇocuk.tr"], ["epgshare_tr1", "TRT.ÇOCUK.HD.tr"], ["epgshare_tr1", "TRT.ÇOCUK.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/trtcocukhd.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },
@@ -534,6 +554,7 @@
       "group": "Türkiyə",
       "aliases": ["Show Türk", "Show Turk", "ShowTurk.tr"],
       "epg_candidates": [],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/showturkhd.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },
@@ -597,6 +618,7 @@
       "group": "Xəbər və Sənədli",
       "aliases": ["A Haber", "A HABER", "AHaber.tr"],
       "epg_candidates": [["iptv_epg_tr", "AHaber.tr"], ["epgshare_tr1", "A.HABER.HD.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/ahaberhd.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },
@@ -642,6 +664,7 @@
       "group": "Xəbər və Sənədli",
       "aliases": ["TV100", "TV 100", "TV100.tr"],
       "epg_candidates": [["iptv_epg_tr", "TV100.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tv100hd.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },
@@ -651,6 +674,7 @@
       "group": "Xəbər və Sənədli",
       "aliases": ["Bloomberg HT", "BLOOMBERG HT", "BloombergHT.tr"],
       "epg_candidates": [["iptv_epg_tr", "BloombergHT.tr"], ["epgshare_tr1", "BLOOMBERG.HT.HD.tr"]],
+      "extra_urls": ["https://tv.ensonhaber.com/bloomberght/bloomberght.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },
@@ -669,6 +693,7 @@
       "group": "Xəbər və Sənədli",
       "aliases": ["Ülke TV", "Ulke TV", "ULKE TV", "UlkeTV.tr"],
       "epg_candidates": [["iptv_epg_tr", "UlkeTV.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/ulketvhd.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },
@@ -687,6 +712,7 @@
       "group": "Xəbər və Sənədli",
       "aliases": ["TVNET", "TVNET.tr"],
       "epg_candidates": [["iptv_epg_tr", "TVNET.tr"], ["epgshare_tr1", "TVNET.HD.tr"]],
+      "extra_urls": ["https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tvnethd.m3u8"],
       "max_streams": 1,
       "geo_protected": false
     },
@@ -759,6 +785,7 @@
       "group": "Rusiya",
       "aliases": ["Россия 24", "Россия-24", "Russia 24", "Russia24.ru"],
       "epg_candidates": [["iptvx_lite", "rossia-24"], ["iptv_epg_ru", "Россия24.ru"]],
+      "extra_urls": ["https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8"],
       "max_streams": 2,
       "geo_protected": false
     },
