@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-11-29T17:16:09.057140+00:00",
-  "mode": "local",
+  "generated_at_utc": "2026-11-29T17:19:21.536077+00:00",
+  "mode": "ci",
   "total_entries": 106,
-  "dropped_count": 24,
+  "dropped_count": 25,
   "dropped": [
     {
       "group": "Azərbaycan",
@@ -87,12 +87,17 @@
     {
       "group": "Xəbər və Sənədli",
       "name": "TRT Belgesel",
-      "reason": "ffmpeg_timeout; http_403"
+      "reason": "http_403; http_503"
+    },
+    {
+      "group": "Xəbər və Sənədli",
+      "name": "Tele1",
+      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat"
     },
     {
       "group": "Rusiya",
       "name": "Первый канал",
-      "reason": "<urlopen error timed out>"
+      "reason": "<urlopen error [Errno 113] No route to host>; <urlopen error timed out>"
     },
     {
       "group": "Rusiya",
@@ -126,11 +131,11 @@
     }
   ],
   "epg": {
-    "total_unique_channels": 93,
+    "total_unique_channels": 94,
     "matched_epg_channels": 63,
     "written_channel_nodes": 63,
-    "written_programmes": 6871,
-    "epg_gz_bytes": 252175,
+    "written_programmes": 6870,
+    "epg_gz_bytes": 251958,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
