@@ -446,10 +446,9 @@ def build_trimmed_epg(
             matched_epg_info[cid] = f"{skey}:{scid}"
 
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)
-    root_out = ET.Element("tv", {"generator-info-name": "tvbox-pipeline"})
-
-    seen_channel_nodes: set[str] = set()
-    programme_count = 0
+    channel_elems: dict[str, ET.Element] = {}
+    prog_elems: list[ET.Element] = []
+    prog_counts: dict[str, int] = {}
 
     for src in epg_sources:
         skey = src["key"]
@@ -463,16 +462,15 @@ def build_trimmed_epg(
                     scid = (elem.attrib.get("id") or "").strip()
                     if scid in targets_map:
                         for target_cid in targets_map[scid]:
-                            if target_cid in seen_channel_nodes:
+                            if target_cid in channel_elems:
                                 continue
-                            seen_channel_nodes.add(target_cid)
                             ch_el = ET.Element("channel", {"id": target_cid})
                             ch_meta = unique_channels[target_cid]
                             dn = ET.SubElement(ch_el, "display-name")
                             dn.text = ch_meta["name"]
                             if ch_meta.get("logo"):
                                 ET.SubElement(ch_el, "icon", {"src": ch_meta["logo"]})
-                            root_out.append(ch_el)
+                            channel_elems[target_cid] = ch_el
                     elem.clear()
                 elif elem.tag == "programme":
                     scid = (elem.attrib.get("channel") or "").strip()
@@ -488,23 +486,35 @@ def build_trimmed_epg(
                                     if child.tag in ("title", "sub-title", "desc", "category"):
                                         c_copy = ET.SubElement(p_el, child.tag, dict(child.attrib))
                                         c_copy.text = child.text
-                                root_out.append(p_el)
-                                programme_count += 1
+                                prog_elems.append(p_el)
+                                prog_counts[target_cid] = prog_counts.get(target_cid, 0) + 1
                     elem.clear()
         except ET.ParseError as exc:
             print(f"[WARN] EPG parse error in {skey}: {exc}")
 
+    active_channel_ids = [cid for cid in unique_channels if prog_counts.get(cid, 0) > 0 and cid in channel_elems]
+    active_set = set(active_channel_ids)
+    filtered_matched_map = {cid: v for cid, v in matched_epg_info.items() if cid in active_set}
+
+    root_out = ET.Element("tv", {"generator-info-name": "tvbox-pipeline"})
+    for cid in active_channel_ids:
+        root_out.append(channel_elems[cid])
+    for p_el in prog_elems:
+        if p_el.attrib.get("channel") in active_set:
+            root_out.append(p_el)
+
+    ET.indent(root_out, space="  ")
     xml_bytes = ET.tostring(root_out, encoding="utf-8", xml_declaration=True)
     with gzip.open(out_gz_path, "wb", compresslevel=9) as gz:
         gz.write(xml_bytes)
 
     return {
         "total_unique_channels": len(unique_channels),
-        "matched_epg_channels": len(matched_epg_info),
-        "written_channel_nodes": len(seen_channel_nodes),
-        "written_programmes": programme_count,
+        "matched_epg_channels": len(active_channel_ids),
+        "written_channel_nodes": len(active_channel_ids),
+        "written_programmes": sum(prog_counts.get(cid, 0) for cid in active_channel_ids),
         "epg_gz_bytes": out_gz_path.stat().st_size,
-        "matched_map": matched_epg_info,
+        "matched_map": filtered_matched_map,
     }
 
 
@@ -586,6 +596,7 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--timeout", type=int, default=8)
     parser.add_argument("--skip-epg", action="store_true")
+    parser.add_argument("--epg-only", action="store_true")
     parser.add_argument("--epg-url", default="")
     args = parser.parse_args()
 
@@ -593,6 +604,56 @@ def main() -> int:
     sources_cfg = json.loads((CONFIG_DIR / "sources.json").read_text(encoding="utf-8"))
     channels_cfg = json.loads((CONFIG_DIR / "channels.json").read_text(encoding="utf-8"))
     epg_url = args.epg_url or sources_cfg["target_epg_url"]
+
+    if args.epg_only:
+        playlist_path = DIST_DIR / "playlist.m3u"
+        if not playlist_path.exists():
+            raise FileNotFoundError(f"Missing {playlist_path} for --epg-only")
+        curated_by_id = {ch["id"]: ch for ch in channels_cfg["channels"]}
+        final_entries: list[dict[str, Any]] = []
+        for entry in parse_m3u(playlist_path.read_text(encoding="utf-8"), "existing_dist", 100):
+            cid = entry["tvg_id"]
+            cfg = curated_by_id.get(cid, {})
+            final_entries.append({
+                "id": cid,
+                "name": cfg.get("name") or entry["raw_title"],
+                "display_name": entry["raw_title"],
+                "group": entry["group_title"] or cfg.get("group", "Azərbaycan"),
+                "aliases": cfg.get("aliases", [entry["raw_title"], cid]),
+                "epg_candidates": cfg.get("epg_candidates", []),
+                "disable_epg_fuzzy": bool(cfg.get("disable_epg_fuzzy", False)),
+                "logo": entry.get("tvg_logo", ""),
+                "user_agent": entry.get("user_agent", ""),
+                "referrer": entry.get("referrer", ""),
+                "url": entry["url"],
+                "source": "existing_dist",
+                "height": 0,
+                "latency_ms": 0,
+            })
+        epg_stats = build_trimmed_epg(final_entries, sources_cfg["epg_sources"], DIST_DIR / "epg.xml.gz")
+        print(
+            f"Wrote {DIST_DIR / 'epg.xml.gz'}: "
+            f"{epg_stats['matched_epg_channels']}/{epg_stats['total_unique_channels']} channels, "
+            f"{epg_stats['written_programmes']} programmes, "
+            f"{epg_stats['epg_gz_bytes']} bytes"
+        )
+        prev_report = {}
+        report_path = DIST_DIR / "report.json"
+        if report_path.exists():
+            prev_report = json.loads(report_path.read_text(encoding="utf-8"))
+        prev_report["generated_at_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        prev_report["epg"] = epg_stats
+        report_path.write_text(json.dumps(prev_report, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_status_md(
+            DIST_DIR / "STATUS.md",
+            mode=prev_report.get("mode", args.mode),
+            group_order=channels_cfg["group_order"],
+            final_entries=final_entries,
+            dropped=prev_report.get("dropped", []),
+            epg_stats=epg_stats,
+        )
+        return 0
+
     ffprobe_bin = shutil.which("ffprobe")
     print(f"Mode={args.mode}, ffprobe={ffprobe_bin or 'NOT FOUND'}")
 

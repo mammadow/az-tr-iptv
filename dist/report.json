@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-29T13:19:28.316910+00:00",
+  "generated_at_utc": "2026-11-29T15:33:53.736701+00:00",
   "mode": "local",
   "total_entries": 82,
   "dropped_count": 43,
@@ -222,16 +222,15 @@
   ],
   "epg": {
     "total_unique_channels": 76,
-    "matched_epg_channels": 49,
-    "written_channel_nodes": 49,
-    "written_programmes": 5266,
-    "epg_gz_bytes": 174715,
+    "matched_epg_channels": 48,
+    "written_channel_nodes": 48,
+    "written_programmes": 5197,
+    "epg_gz_bytes": 175281,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
       "MedeniyyetTV.az": "iptvx_lite:medeniyyet",
       "VostokTV.az": "iptvx_lite:vostok-tv",
-      "CBCSport.az": "iptvx_lite:cbc-sport",
       "ASpor.tr": "iptv_epg_tr:ASpor.tr",
       "FBTV.tr": "iptv_epg_tr:FBTV.tr",
       "TRT1.tr": "iptv_epg_tr:TRT1.tr",
