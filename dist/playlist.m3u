@@ -180,9 +180,9 @@ https://tv-trtworld.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="ChannelOne.ru" tvg-name="Первый канал" tvg-logo="https://i.imgur.com/1IqCGe9.png" group-title="Rusiya",Первый канал
 http://31.148.5.241/kanal_1/index.m3u8
 #EXTINF:-1 tvg-id="Russia1.ru" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1
-http://31.148.5.241/kanal_2/index.m3u8
-#EXTINF:-1 tvg-id="Russia1.ru" tvg-name="Россия 1 (Ehtiyat)" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1 (Ehtiyat)
 http://176.118.197.101/RossiyaHD/index.m3u8
+#EXTINF:-1 tvg-id="Russia1.ru" tvg-name="Россия 1 (Ehtiyat)" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1 (Ehtiyat)
+http://31.148.5.241/kanal_2/index.m3u8
 #EXTINF:-1 tvg-id="NTV.ru" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Rusiya",НТВ
 https://cdn.ntv.ru/ntv7/playlist.m3u8
 #EXTINF:-1 tvg-id="NTV.ru" tvg-name="НТВ (Ehtiyat)" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Rusiya",НТВ (Ehtiyat)
@@ -206,6 +206,8 @@ http://31.148.5.241/kanal_14/index.m3u8
 #EXTINF:-1 tvg-id="TV3.ru" tvg-name="ТВ-3" tvg-logo="https://i.imgur.com/JLAvq8O.png" group-title="Rusiya",ТВ-3
 http://31.148.5.241/kanal_15/index.m3u8
 #EXTINF:-1 tvg-id="Pyatnitsa.ru" tvg-name="Пятница!" tvg-logo="https://i.imgur.com/UfmlXxe.png" group-title="Rusiya",Пятница!
+http://s7.merlive.am/Pyatnica/index.m3u8
+#EXTINF:-1 tvg-id="Pyatnitsa.ru" tvg-name="Пятница! (Ehtiyat)" tvg-logo="https://i.imgur.com/UfmlXxe.png" group-title="Rusiya",Пятница! (Ehtiyat)
 http://31.148.5.241/kanal_16/index.m3u8
 #EXTINF:-1 tvg-id="Zvezda.ru" tvg-name="Звезда" tvg-logo="https://i.imgur.com/4PAcpfM.png" group-title="Rusiya",Звезда
 https://tvzvezda.bonus-tv.ru/cdn/tvzvezda/playlist.m3u8
@@ -217,9 +219,15 @@ http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8
 http://31.148.5.241/kanal_9/index.m3u8
 #EXTINF:-1 tvg-id="Karusel.ru" tvg-name="Карусель" tvg-logo="https://i.imgur.com/4fFMlVq.png" group-title="Rusiya",Карусель
 http://31.148.5.241/kanal_8/index.m3u8
+#EXTINF:-1 tvg-id="RBK.ru" tvg-name="РБК" tvg-logo="https://i.imgur.com/CwhmJby.png" group-title="Rusiya",РБК
+http://s7.merlive.am/RBK/index.m3u8
 #EXTINF:-1 tvg-id="Izvestia.ru" tvg-name="Известия" tvg-logo="https://i.imgur.com/r5HzA6J.png" group-title="Rusiya",Известия
 http://igi-hls.cdnvideo.ru/igi/igi_tcode/playlist.m3u8
 #EXTINF:-1 tvg-id="MuzTV.ru" tvg-name="Муз-ТВ" tvg-logo="https://i.imgur.com/Ml3qqOF.png" group-title="Rusiya",Муз-ТВ
-http://31.148.5.241/kanal_20/index.m3u8
+http://s7.merlive.am/muztv/index.m3u8
+#EXTINF:-1 tvg-id="TNTMusic.ru" tvg-name="ТНТ Music" tvg-logo="https://i.imgur.com/RenuH4S.png" group-title="Rusiya",ТНТ Music
+http://s7.merlive.am/TNTMusic/index.m3u8
+#EXTINF:-1 tvg-id="Che.ru" tvg-name="Че" tvg-logo="https://i.imgur.com/ZOcDGpB.png" group-title="Rusiya",Че
+http://s7.merlive.am/Che/index.m3u8
 #EXTINF:-1 tvg-id="Spas.ru" tvg-name="Спас" tvg-logo="https://i.imgur.com/yY39nMg.png" group-title="Rusiya",Спас
 http://31.148.5.241/kanal_12/index.m3u8

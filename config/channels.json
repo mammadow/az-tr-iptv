@@ -759,7 +759,7 @@
       "group": "Rusiya",
       "aliases": ["Россия 1", "Россия-1", "Россия 1 HD", "Russia 1", "Russia1.ru"],
       "epg_candidates": [["iptvx_lite", "rossia1"], ["iptv_epg_ru", "Россия1.ru"], ["iptv_epg_ru", "Россия1HD.ru"]],
-      "extra_urls": ["http://31.148.5.241/kanal_2/index.m3u8"],
+      "extra_urls": ["http://176.118.197.101/RossiyaHD/index.m3u8", "http://31.148.5.241/kanal_2/index.m3u8"],
       "max_streams": 2,
       "geo_protected": true
     },
@@ -863,7 +863,8 @@
       "group": "Rusiya",
       "aliases": ["Пятница!", "Пятница", "Pyatnitsa", "Friday", "Pyatnitsa.ru"],
       "epg_candidates": [["iptv_epg_ru", "Пятница.ru"]],
-      "max_streams": 1,
+      "extra_urls": ["http://s7.merlive.am/Pyatnica/index.m3u8", "http://31.148.5.241/kanal_16/index.m3u8"],
+      "max_streams": 2,
       "geo_protected": true
     },
     {
@@ -919,8 +920,9 @@
       "group": "Rusiya",
       "aliases": ["РБК", "РБК ТВ", "РБК-ТВ", "RBK", "RBC", "RBK.ru"],
       "epg_candidates": [["iptvx_lite", "rbk"], ["iptv_epg_ru", "РБК‑ТВ.ru"]],
+      "extra_urls": ["http://s7.merlive.am/RBK/index.m3u8"],
       "max_streams": 1,
-      "geo_protected": false
+      "geo_protected": true
     },
     {
       "id": "Izvestia.ru",
@@ -946,9 +948,9 @@
       "group": "Rusiya",
       "aliases": ["Муз-ТВ", "Муз ТВ", "МузТВ", "Muz TV", "MuzTV.ru"],
       "epg_candidates": [["iptvx_lite", "muztv"], ["iptv_epg_ru", "МУЗ.ru"]],
-      "extra_urls": ["http://31.148.5.241/kanal_20/index.m3u8"],
+      "extra_urls": ["http://s7.merlive.am/muztv/index.m3u8", "http://31.148.5.241/kanal_20/index.m3u8"],
       "max_streams": 1,
-      "geo_protected": false
+      "geo_protected": true
     },
     {
       "id": "TNTMusic.ru",
@@ -956,8 +958,9 @@
       "group": "Rusiya",
       "aliases": ["ТНТ Music", "TNT Music", "TNTMusic.ru"],
       "epg_candidates": [["iptvx_lite", "tnt-music"], ["iptv_epg_ru", "ТНТMUSIC.ru"]],
+      "extra_urls": ["http://s7.merlive.am/TNTMusic/index.m3u8"],
       "max_streams": 1,
-      "geo_protected": false
+      "geo_protected": true
     },
     {
       "id": "Che.ru",
@@ -965,8 +968,9 @@
       "group": "Rusiya",
       "aliases": ["Че", "Че!", "Che", "Che.ru"],
       "epg_candidates": [["iptvx_lite", "che"], ["iptv_epg_ru", "Че!.ru"]],
+      "extra_urls": ["http://s7.merlive.am/Che/index.m3u8"],
       "max_streams": 1,
-      "geo_protected": false
+      "geo_protected": true
     },
     {
       "id": "Yu.ru",

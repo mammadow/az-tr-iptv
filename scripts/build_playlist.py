@@ -204,14 +204,14 @@ def resolve_hls_probe_target(final_url: str, body: str) -> tuple[str, bool]:
     return pool[0][2], has_ext_audio
 
 
-def ffprobe_stream(url: str, ua: str, referer: str, timeout: int, ffprobe_bin: str) -> tuple[bool, int, bool, str]:
+def ffprobe_stream(url: str, ua: str, referer: str, timeout: int, ffprobe_bin: str) -> tuple[bool, int, bool, str, str]:
     """Fallback ffprobe check when ffmpeg is unavailable."""
     cmd = [ffprobe_bin, "-v", "error", "-user_agent", ua]
     if referer:
         cmd.extend(["-headers", f"Referer: {referer}\r\n"])
     cmd.extend([
         "-rw_timeout", str(timeout * 1_000_000),
-        "-show_entries", "stream=codec_type,width,height",
+        "-show_entries", "stream=codec_type,codec_name,width,height",
         "-of", "json",
         url,
     ])
@@ -224,23 +224,24 @@ def ffprobe_stream(url: str, ua: str, referer: str, timeout: int, ffprobe_bin: s
             check=False,
         )
     except subprocess.TimeoutExpired:
-        return False, 0, False, "ffprobe_timeout"
+        return False, 0, False, "", "ffprobe_timeout"
     except Exception as exc:
-        return False, 0, False, f"ffprobe_err:{exc}"
+        return False, 0, False, "", f"ffprobe_err:{exc}"
 
     if proc.returncode != 0:
         err = (proc.stderr or "").strip().splitlines()
-        return False, 0, False, f"ffprobe_fail:{err[-1][:80] if err else proc.returncode}"
+        return False, 0, False, "", f"ffprobe_fail:{err[-1][:80] if err else proc.returncode}"
 
     try:
         data = json.loads(proc.stdout or "{}")
     except json.JSONDecodeError:
-        return False, 0, False, "ffprobe_bad_json"
+        return False, 0, False, "", "ffprobe_bad_json"
 
     streams = data.get("streams") or []
     best_h = 0
     has_video = False
     has_audio = False
+    audio_codec = ""
     for st in streams:
         if st.get("codec_type") == "video":
             has_video = True
@@ -249,9 +250,11 @@ def ffprobe_stream(url: str, ua: str, referer: str, timeout: int, ffprobe_bin: s
                 best_h = h
         elif st.get("codec_type") == "audio":
             has_audio = True
+            if not audio_codec:
+                audio_codec = (st.get("codec_name") or "").lower()
     if not has_video:
-        return False, 0, False, "no_video_stream"
-    return True, best_h, has_audio, "ok"
+        return False, 0, False, "", "no_video_stream"
+    return True, best_h, has_audio, audio_codec, "ok"
 
 
 def ffmpeg_decode_probe(
@@ -261,7 +264,7 @@ def ffmpeg_decode_probe(
     timeout: int,
     ffmpeg_bin: str,
     master_has_ext_audio: bool,
-) -> tuple[bool, int, bool, str]:
+) -> tuple[bool, int, bool, str, str]:
     """Decode a few frames via ffmpeg to confirm playable video and audio."""
     cmd = [ffmpeg_bin, "-v", "info", "-user_agent", ua]
     if referer:
@@ -284,15 +287,15 @@ def ffmpeg_decode_probe(
             check=False,
         )
     except subprocess.TimeoutExpired:
-        return False, 0, False, "ffmpeg_timeout"
+        return False, 0, False, "", "ffmpeg_timeout"
     except Exception as exc:
-        return False, 0, False, f"ffmpeg_err:{exc}"
+        return False, 0, False, "", f"ffmpeg_err:{exc}"
 
     stderr = proc.stderr or ""
     if proc.returncode != 0:
         err = [ln.strip() for ln in stderr.splitlines() if ln.strip()]
         msg = err[-1][:90] if err else str(proc.returncode)
-        return False, 0, False, f"ffmpeg_fail:{msg}"
+        return False, 0, False, "", f"ffmpeg_fail:{msg}"
 
     best_h = 0
     for m in re.finditer(r"Video:\s*[^\n]*?(\d{2,4})x(\d{2,4})", stderr):
@@ -300,10 +303,12 @@ def ffmpeg_decode_probe(
         if h > best_h:
             best_h = h
     if best_h == 0 and "Video:" not in stderr:
-        return False, 0, False, "no_video_stream"
+        return False, 0, False, "", "no_video_stream"
 
-    has_audio = bool(re.search(r"Audio:\s*", stderr)) or master_has_ext_audio
-    return True, best_h, has_audio, "ok"
+    m_aud = re.search(r"Audio:\s*([^,\s]+)", stderr)
+    has_audio = bool(m_aud) or master_has_ext_audio
+    audio_codec = m_aud.group(1).lower() if m_aud else ("aac" if master_has_ext_audio else "")
+    return True, best_h, has_audio, audio_codec, "ok"
 
 
 def probe_stream(
@@ -359,16 +364,16 @@ def probe_stream(
 
         media_timeout = timeout + 6 if ffmpeg_bin else min(timeout + 4, 12)
         if ffmpeg_bin:
-            ok, height, has_audio, reason = ffmpeg_decode_probe(
+            ok, height, has_audio, audio_codec, reason = ffmpeg_decode_probe(
                 probe_url, ua, ref, timeout=media_timeout, ffmpeg_bin=ffmpeg_bin, master_has_ext_audio=master_has_ext_audio
             )
         elif ffprobe_bin:
-            ok, height, has_audio, reason = ffprobe_stream(
+            ok, height, has_audio, audio_codec, reason = ffprobe_stream(
                 probe_url, ua, ref, timeout=media_timeout, ffprobe_bin=ffprobe_bin
             )
             has_audio = has_audio or master_has_ext_audio
         else:
-            ok, height, has_audio, reason = True, 0, True, "ok_http_only"
+            ok, height, has_audio, audio_codec, reason = True, 0, True, "aac", "ok_http_only"
 
         latency_ms = int((time.monotonic() - t0) * 1000)
         if not ok:
@@ -384,6 +389,7 @@ def probe_stream(
         "http_code": status,
         "height": height,
         "has_audio": has_audio,
+        "audio_codec": audio_codec,
         "latency_ms": latency_ms,
         "reason": reason,
     }
@@ -447,7 +453,12 @@ def pick_best_streams(
     live = [p for p in probed if p.get("status") == "live" and p.get("has_audio", True) is True and p["url"] not in used_urls]
     non_247 = [p for p in live if not p.get("not_24_7")]
     pool = non_247 if non_247 else live
-    pool.sort(key=lambda x: (-min(int(x.get("height") or 0), 1080), int(x.get("latency_ms") or 99999), -int(x.get("source_priority") or 0)))
+    pool.sort(key=lambda x: (
+        0 if (x.get("audio_codec") or "aac") == "aac" else 1,
+        -min(int(x.get("height") or 0), 1080),
+        int(x.get("latency_ms") or 99999),
+        -int(x.get("source_priority") or 0),
+    ))
 
     picked: list[dict[str, Any]] = []
     for item in pool:
