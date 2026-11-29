@@ -1,0 +1,74 @@
+{
+  "target_playlist_url": "https://raw.githubusercontent.com/mammadow/tvbox/main/dist/playlist.m3u",
+  "target_epg_url": "https://raw.githubusercontent.com/mammadow/tvbox/main/dist/epg.xml.gz",
+  "logos_api_url": "https://iptv-org.github.io/api/logos.json",
+  "m3u_sources": [
+    {
+      "key": "free_tv_az",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_azerbaijan.m3u8",
+      "priority": 100
+    },
+    {
+      "key": "iptv_org_az",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/refs/heads/master/streams/az.m3u",
+      "priority": 90
+    },
+    {
+      "key": "qazim_all",
+      "url": "https://qazim.github.io/IPTV/all_channels.m3u",
+      "priority": 80
+    },
+    {
+      "key": "free_tv_tr",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_turkey.m3u8",
+      "priority": 95
+    },
+    {
+      "key": "rideordie16_tr",
+      "url": "https://raw.githubusercontent.com/rideordie16/tv/main/tv2.m3u",
+      "priority": 85
+    },
+    {
+      "key": "iptv_org_tr",
+      "url": "https://iptv-org.github.io/iptv/countries/tr.m3u",
+      "priority": 75
+    },
+    {
+      "key": "free_tv_ru",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_russia.m3u8",
+      "priority": 95
+    },
+    {
+      "key": "iptv_org_ru",
+      "url": "https://iptv-org.github.io/iptv/countries/ru.m3u",
+      "priority": 75
+    },
+    {
+      "key": "iptv_org_sports",
+      "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
+      "priority": 70
+    }
+  ],
+  "epg_sources": [
+    {
+      "key": "iptvx_lite",
+      "url": "https://iptvx.one/EPG_LITE",
+      "priority": 100
+    },
+    {
+      "key": "iptv_epg_tr",
+      "url": "https://iptv-epg.org/files/epg-tr.xml.gz",
+      "priority": 95
+    },
+    {
+      "key": "epgshare_tr1",
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
+      "priority": 85
+    },
+    {
+      "key": "iptv_epg_ru",
+      "url": "https://iptv-epg.org/files/epg-ru.xml.gz",
+      "priority": 95
+    }
+  ]
+}

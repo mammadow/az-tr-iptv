@@ -1,0 +1,6 @@
+apks/
+local-audit/
+__pycache__/
+*.pyc
+.cache/
+*.log

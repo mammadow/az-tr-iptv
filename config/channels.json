@@ -1,0 +1,946 @@
+{
+  "group_order": [
+    "Azərbaycan",
+    "İdman",
+    "Türkiyə",
+    "Xəbər və Sənədli",
+    "Rusiya"
+  ],
+  "auto_include_sources": [
+    {
+      "source_keys": ["free_tv_az", "iptv_org_az"],
+      "group": "Azərbaycan",
+      "epg_source": "iptvx_lite"
+    }
+  ],
+  "channels": [
+    {
+      "id": "AzTV.az",
+      "name": "AzTV",
+      "group": "Azərbaycan",
+      "aliases": ["AzTV", "Az TV", "Az TV HD", "AZTV", "AzTV.az"],
+      "epg_candidates": [["iptvx_lite", "aztv"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "IctimaiTV.az",
+      "name": "İctimai TV",
+      "group": "Azərbaycan",
+      "aliases": ["İctimai TV", "Ictimai TV", "Ictimai", "ITV", "IctimaiTV.az"],
+      "epg_candidates": [["iptvx_lite", "ictimai-tv"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "AzadTV.az",
+      "name": "ATV",
+      "group": "Azərbaycan",
+      "aliases": ["Azad TV", "Azad TV HD", "Azad Azerbaycan", "AzadTV.az"],
+      "epg_candidates": [["iptvx_lite", "atv-az"]],
+      "disable_epg_fuzzy": true,
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "XezerTV.az",
+      "name": "Xəzər TV",
+      "group": "Azərbaycan",
+      "aliases": ["Xəzər TV", "Xezer TV", "Khazar TV", "Xezer", "XezerTV.az"],
+      "epg_candidates": [["iptvx_lite", "xezer"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "ARB.az",
+      "name": "ARB",
+      "group": "Azərbaycan",
+      "aliases": ["ARB", "ARB TV", "ARB.az"],
+      "epg_candidates": [["iptvx_lite", "arb"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "ARB24.az",
+      "name": "ARB 24",
+      "group": "Azərbaycan",
+      "aliases": ["ARB 24", "ARB 24 HD", "ARB24.az"],
+      "epg_candidates": [["iptvx_lite", "arb-24"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "SpaceTV.az",
+      "name": "Space TV",
+      "group": "Azərbaycan",
+      "aliases": ["Space TV", "Space", "SpaceTV.az"],
+      "epg_candidates": [["iptvx_lite", "space-tv"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "MedeniyyetTV.az",
+      "name": "Mədəniyyət TV",
+      "group": "Azərbaycan",
+      "aliases": ["Mədəniyyət TV", "Medeniyyet TV", "MedeniyyetTV.az"],
+      "epg_candidates": [["iptvx_lite", "medeniyyet"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "CBC.az",
+      "name": "CBC AZ",
+      "group": "Azərbaycan",
+      "aliases": ["CBC", "CBC AZ", "CBC.az"],
+      "epg_candidates": [["iptvx_lite", "cbc-az"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "RealTV.az",
+      "name": "Real TV",
+      "group": "Azərbaycan",
+      "aliases": ["Real TV", "RealTV.az"],
+      "epg_candidates": [["iptvx_lite", "real-tv"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "BakuTV.az",
+      "name": "Baku TV",
+      "group": "Azərbaycan",
+      "aliases": ["Baku TV", "BakuTV.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "XezerXeber.az",
+      "name": "Xəzər Xəbər",
+      "group": "Azərbaycan",
+      "aliases": ["Xəzər Xəbər", "Xezer Xeber", "XezerXeber.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "APATV.az",
+      "name": "APA TV",
+      "group": "Azərbaycan",
+      "aliases": ["APA TV", "APATV.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "KanalS.az",
+      "name": "Kanal S",
+      "group": "Azərbaycan",
+      "aliases": ["Kanal S", "KanalS.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "KapazTV.az",
+      "name": "Kəpəz TV",
+      "group": "Azərbaycan",
+      "aliases": ["Kəpəz TV", "Kapaz TV", "Kepez TV", "KapazTV.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "ELTV.az",
+      "name": "EL TV",
+      "group": "Azərbaycan",
+      "aliases": ["EL TV", "ELTV.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "NaxcivanTV.az",
+      "name": "Naxçıvan TV",
+      "group": "Azərbaycan",
+      "aliases": ["Naxçıvan TV", "Naxcivan TV", "Nakhchivan TV", "NaxcivanTV.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "MTVAzerbaijan.az",
+      "name": "MTV Azerbaijan",
+      "group": "Azərbaycan",
+      "aliases": ["MTV Azerbaijan", "MTVAzerbaijan.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "MuzTV.az",
+      "name": "Muz TV",
+      "group": "Azərbaycan",
+      "aliases": ["Muz TV", "MuzTV.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "AnewZTV.az",
+      "name": "AnewZ TV",
+      "group": "Azərbaycan",
+      "aliases": ["AnewZ TV", "AnewZ", "AnewZTV.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "AyazTV.az",
+      "name": "Ayaz TV",
+      "group": "Azərbaycan",
+      "aliases": ["Ayaz TV", "AyazTV.az"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "CBCSport.az",
+      "name": "CBC Sport",
+      "group": "İdman",
+      "aliases": ["CBC Sport", "CBC Sport HD", "CBCSport.az"],
+      "epg_candidates": [["iptvx_lite", "cbc-sport"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "IdmanTV.az",
+      "name": "İdman TV",
+      "group": "İdman",
+      "aliases": ["İdman TV", "Idman TV", "Idman Azerbaycan", "IdmanTV.az"],
+      "epg_candidates": [["iptvx_lite", "idman"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "TRTSpor.tr",
+      "name": "TRT Spor",
+      "group": "İdman",
+      "aliases": ["TRT Spor", "TRT SPOR", "TRT Spor HD", "TRTSpor.tr", "trt-spor-hd"],
+      "epg_candidates": [["iptv_epg_tr", "TRTSPOR.tr"], ["epgshare_tr1", "TRT.SPOR.HD.tr"], ["epgshare_tr1", "TRT.SPOR.tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "TRTSporYildiz.tr",
+      "name": "TRT Spor Yıldız",
+      "group": "İdman",
+      "aliases": ["TRT Spor Yıldız", "TRT Spor Yildiz", "TRT Spor 2", "TRTSporYildiz.tr", "TRTSpor2.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TRTSPORYILDIZ.tr"], ["epgshare_tr1", "TRT.3.-..SPOR.tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "ASpor.tr",
+      "name": "A Spor",
+      "group": "İdman",
+      "aliases": ["A Spor", "A SPOR", "A Spor HD", "ASpor.tr", "a-spor-hd"],
+      "epg_candidates": [["iptv_epg_tr", "ASpor.tr"], ["epgshare_tr1", "A.SPOR.HD.tr"], ["epgshare_tr1", "A.SPOR.tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "TV85.tr",
+      "name": "TV 8.5",
+      "group": "İdman",
+      "aliases": ["TV 8.5", "TV8,5", "TV8.5", "TV85.tr", "TV8,5.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TV8,5.tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "beINSportsHaber.tr",
+      "name": "beIN Sports Haber",
+      "group": "İdman",
+      "aliases": ["beIN Sports Haber", "BEIN SPORTS HABER", "beIN SPORTS HABER HD", "beINSportsHaber.tr"],
+      "epg_candidates": [["iptv_epg_tr", "beINSPORTSHaber.tr"], ["epgshare_tr1", "beIN.SPORTS.HABER.HD.tr"], ["epgshare_tr1", "Bein.Sports.Haber.tr"]],
+      "max_streams": 2,
+      "geo_protected": false
+    },
+    {
+      "id": "HTSpor.tr",
+      "name": "HT Spor",
+      "group": "İdman",
+      "aliases": ["HT Spor", "HT SPOR", "HTSpor.tr"],
+      "epg_candidates": [["iptv_epg_tr", "HTSPOR.tr"]],
+      "max_streams": 2,
+      "geo_protected": false
+    },
+    {
+      "id": "SportsTV.tr",
+      "name": "Sports TV",
+      "group": "İdman",
+      "aliases": ["Sports TV", "SPORTS TV", "SportsTV.tr"],
+      "epg_candidates": [["epgshare_tr1", "SPORTS.TV.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "FBTV.tr",
+      "name": "FB TV",
+      "group": "İdman",
+      "aliases": ["FB TV", "FBTV", "FBTV.tr"],
+      "epg_candidates": [["iptv_epg_tr", "FBTV.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "GSTV.tr",
+      "name": "GS TV",
+      "group": "İdman",
+      "aliases": ["GS TV", "GSTV", "GSTV.tr"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TJKTV.tr",
+      "name": "TJK TV",
+      "group": "İdman",
+      "aliases": ["TJK TV", "TJKTV.tr"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "MatchTV.ru",
+      "name": "Матч ТВ",
+      "group": "İdman",
+      "aliases": ["Матч ТВ", "Матч!", "Match TV", "Match! TV", "Match.ru", "MatchTV.ru"],
+      "epg_candidates": [["iptvx_lite", "match-tv"], ["iptv_epg_ru", "МАТЧ!.ru"], ["iptv_epg_ru", "МАТЧ!HD.ru"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "Eurosport1.tr",
+      "name": "Eurosport 1",
+      "group": "İdman",
+      "aliases": ["Eurosport 1", "Eurosport 1 TR", "Eurosport1.tr", "Eurosport1.ru"],
+      "epg_candidates": [["iptv_epg_tr", "Eurosport1.tr"], ["epgshare_tr1", "EUROSPORT.1.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Eurosport2.tr",
+      "name": "Eurosport 2",
+      "group": "İdman",
+      "aliases": ["Eurosport 2", "Eurosport 2 TR", "Eurosport2.tr", "Eurosport2.ru"],
+      "epg_candidates": [["iptv_epg_tr", "Eurosport2.tr"], ["epgshare_tr1", "EUROSPORT.2.TR.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TRT1.tr",
+      "name": "TRT 1",
+      "group": "Türkiyə",
+      "aliases": ["TRT 1", "TRT 1 HD", "TRT1", "TRT1.tr", "trt-1-hd"],
+      "epg_candidates": [["iptv_epg_tr", "TRT1.tr"], ["epgshare_tr1", "TRT.1.HD.tr"], ["epgshare_tr1", "TRT.1.tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "ATV.tr",
+      "name": "ATV Türkiye",
+      "group": "Türkiyə",
+      "aliases": ["ATV", "ATV HD", "TR: ATV HD", "ATV.tr", "atv-hd-tr"],
+      "epg_candidates": [["iptv_epg_tr", "ATV.tr"], ["epgshare_tr1", "ATV.HD.tr"], ["iptvx_lite", "atv-hd-tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "KanalD.tr",
+      "name": "Kanal D",
+      "group": "Türkiyə",
+      "aliases": ["Kanal D", "KANAL D", "Kanal D HD", "KanalD.tr", "kanal-d-hd"],
+      "epg_candidates": [["iptv_epg_tr", "KanalD.tr"], ["epgshare_tr1", "KANAL.D.HD.tr"], ["iptvx_lite", "kanal-d-hd"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "ShowTV.tr",
+      "name": "Show TV",
+      "group": "Türkiyə",
+      "aliases": ["Show TV", "Show HD", "SHOW TV", "ShowTV.tr", "show-hd-tr"],
+      "epg_candidates": [["iptv_epg_tr", "ShowTV.tr"], ["epgshare_tr1", "SHOW.TV.HD.tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "StarTV.tr",
+      "name": "Star TV",
+      "group": "Türkiyə",
+      "aliases": ["Star TV", "Star TV HD", "STAR TV", "StarTV.tr", "star-tv-hd-tr"],
+      "epg_candidates": [["iptv_epg_tr", "StarTV.tr"], ["epgshare_tr1", "STAR.TV.HD.tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "NOWTV.tr",
+      "name": "NOW",
+      "group": "Türkiyə",
+      "aliases": ["NOW", "NOW TV", "Now HD", "FOX", "FOX TV", "NOWTV.tr", "FOX.tr", "fox-hd-tr"],
+      "epg_candidates": [["iptv_epg_tr", "NOWTV.tr"], ["epgshare_tr1", "FOX.HD.tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "TV8.tr",
+      "name": "TV8",
+      "group": "Türkiyə",
+      "aliases": ["TV8", "TV 8", "TV8 HD", "TV8.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TV8.tr"], ["epgshare_tr1", "TV8.HD.tr"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "Kanal7.tr",
+      "name": "Kanal 7",
+      "group": "Türkiyə",
+      "aliases": ["Kanal 7", "Kanal 7 HD", "KANAL 7", "Kanal7.tr", "kanal-7-hd-tr"],
+      "epg_candidates": [["iptv_epg_tr", "KANAL7.tr"], ["epgshare_tr1", "KANAL.7.HD.tr"]],
+      "max_streams": 2,
+      "geo_protected": false
+    },
+    {
+      "id": "BeyazTV.tr",
+      "name": "Beyaz TV",
+      "group": "Türkiyə",
+      "aliases": ["Beyaz TV", "BEYAZ TV", "BeyazTV.tr"],
+      "epg_candidates": [["iptv_epg_tr", "BEYAZTV.tr"], ["epgshare_tr1", "BEYAZ.TV.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Teve2.tr",
+      "name": "Teve2",
+      "group": "Türkiyə",
+      "aliases": ["Teve2", "teve2", "TEVE2", "Teve2.tr"],
+      "epg_candidates": [["iptv_epg_tr", "Teve2.tr"], ["epgshare_tr1", "TEVE2.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "A2.tr",
+      "name": "A2",
+      "group": "Türkiyə",
+      "aliases": ["A2", "A2 TV", "A2 HD", "A2.tr", "A2TV.tr"],
+      "epg_candidates": [["iptv_epg_tr", "A2.tr"], ["epgshare_tr1", "A2.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "360.tr",
+      "name": "360",
+      "group": "Türkiyə",
+      "aliases": ["360", "360 TV", "TV 360", "360.tr"],
+      "epg_candidates": [["iptv_epg_tr", "360.tr"], ["epgshare_tr1", "360.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TLC.tr",
+      "name": "TLC",
+      "group": "Türkiyə",
+      "aliases": ["TLC", "TLC Türkiye", "TLC.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TLC.tr"], ["epgshare_tr1", "TLC.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "DMAX.tr",
+      "name": "DMAX",
+      "group": "Türkiyə",
+      "aliases": ["DMAX", "DMAX Türkiye", "DMAX.tr"],
+      "epg_candidates": [["iptv_epg_tr", "DMAX.tr"], ["epgshare_tr1", "DMAX.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "TRT2.tr",
+      "name": "TRT 2",
+      "group": "Türkiyə",
+      "aliases": ["TRT 2", "TRT 2 HD", "TRT2.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TRT2.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TRTTurk.tr",
+      "name": "TRT Türk",
+      "group": "Türkiyə",
+      "aliases": ["TRT Türk", "TRT Turk", "TRT Turk HD", "TRTTurk.tr", "trt-turk-tr"],
+      "epg_candidates": [["iptv_epg_tr", "TRTTURK.tr"], ["epgshare_tr1", "TRT.TÜRK.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TRTAvaz.tr",
+      "name": "TRT Avaz",
+      "group": "Türkiyə",
+      "aliases": ["TRT Avaz", "TRT AVAZ", "TRTAvaz.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TRTAVAZ.tr"], ["epgshare_tr1", "TRT.AVAZ.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TRTCocuk.tr",
+      "name": "TRT Çocuk",
+      "group": "Türkiyə",
+      "aliases": ["TRT Çocuk", "TRT Cocuk", "TRTCocuk.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TRTÇocuk.tr"], ["epgshare_tr1", "TRT.ÇOCUK.HD.tr"], ["epgshare_tr1", "TRT.ÇOCUK.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TRTMuzik.tr",
+      "name": "TRT Müzik",
+      "group": "Türkiyə",
+      "aliases": ["TRT Müzik", "TRT Muzik", "TRTMuzik.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TRTMüzik.tr"], ["epgshare_tr1", "TRT.MÜZİK.tr"], ["iptvx_lite", "trt-muzik-tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "EuroD.tr",
+      "name": "Euro D",
+      "group": "Türkiyə",
+      "aliases": ["Euro D", "EuroD.tr"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "EuroStar.tr",
+      "name": "Euro Star",
+      "group": "Türkiyə",
+      "aliases": ["Euro Star", "EuroStar.tr"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "ShowTurk.tr",
+      "name": "Show Türk",
+      "group": "Türkiyə",
+      "aliases": ["Show Türk", "Show Turk", "ShowTurk.tr"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "ATVAvrupa.tr",
+      "name": "ATV Avrupa",
+      "group": "Türkiyə",
+      "aliases": ["ATV Avrupa", "ATVAvrupa.tr"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TRTHaber.tr",
+      "name": "TRT Haber",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["TRT Haber", "TRT HABER", "TRTHaber.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TRTHaber.tr"], ["epgshare_tr1", "TRT.HABER.HD.tr"]],
+      "max_streams": 2,
+      "geo_protected": false
+    },
+    {
+      "id": "TRTBelgesel.tr",
+      "name": "TRT Belgesel",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["TRT Belgesel", "TRT BELGESEL", "TRTBelgesel.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TRTBelgesel.tr"], ["epgshare_tr1", "TRT.BELGESEL.HD.tr"]],
+      "max_streams": 2,
+      "geo_protected": false
+    },
+    {
+      "id": "HaberturkTV.tr",
+      "name": "Habertürk",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["Habertürk", "Haberturk", "Haberturk TV", "HABERTURK", "HaberturkTV.tr"],
+      "epg_candidates": [["iptv_epg_tr", "HABERTURK.tr"], ["epgshare_tr1", "HABERTÜRK.HD.tr"], ["epgshare_tr1", "HABERTÜRK.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "NTV.tr",
+      "name": "NTV Türkiye",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["NTV", "NTV Türkiye", "NTV Turkey", "NTV.tr", "ntv-hd-tr"],
+      "epg_candidates": [["iptv_epg_tr", "NTV.tr"], ["epgshare_tr1", "NTV.HD.tr"], ["iptvx_lite", "ntv-hd-tr"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "CNNTurk.tr",
+      "name": "CNN Türk",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["CNN Türk", "CNN Turk", "CNN TURK", "CNNTurk.tr"],
+      "epg_candidates": [["iptv_epg_tr", "CNNTÜRK.tr"], ["epgshare_tr1", "CNN.TÜRK.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "AHaber.tr",
+      "name": "A Haber",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["A Haber", "A HABER", "AHaber.tr"],
+      "epg_candidates": [["iptv_epg_tr", "AHaber.tr"], ["epgshare_tr1", "A.HABER.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "SZC.tr",
+      "name": "Sözcü TV",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["Sözcü TV", "Sozcu TV", "SOZCU TV", "SZC", "SZC.tr"],
+      "epg_candidates": [],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "HalkTV.tr",
+      "name": "Halk TV",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["Halk TV", "HALK TV", "HalkTV.tr"],
+      "epg_candidates": [["iptv_epg_tr", "HalkTV.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Tele1.tr",
+      "name": "Tele1",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["Tele1", "TELE 1", "Tele 1", "Tele1.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TELE1.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "HaberGlobal.tr",
+      "name": "Haber Global",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["Haber Global", "HABER GLOBAL", "HaberGlobal.tr"],
+      "epg_candidates": [["iptv_epg_tr", "HABERGLOBAL.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TV100.tr",
+      "name": "TV100",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["TV100", "TV 100", "TV100.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TV100.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "BloombergHT.tr",
+      "name": "Bloomberg HT",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["Bloomberg HT", "BLOOMBERG HT", "BloombergHT.tr"],
+      "epg_candidates": [["iptv_epg_tr", "BloombergHT.tr"], ["epgshare_tr1", "BLOOMBERG.HT.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TGRTHaber.tr",
+      "name": "TGRT Haber",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["TGRT Haber", "TGRT HABER", "TGRT HABER HD", "TGRTHaber.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TGRTHaber.tr"], ["epgshare_tr1", "TGRT.HABER.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "UlkeTV.tr",
+      "name": "Ülke TV",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["Ülke TV", "Ulke TV", "ULKE TV", "UlkeTV.tr"],
+      "epg_candidates": [["iptv_epg_tr", "UlkeTV.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "24TV.tr",
+      "name": "24 TV",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["24 TV", "24", "Kanal 24", "24TV.tr"],
+      "epg_candidates": [["iptv_epg_tr", "KANAL24.tr"], ["epgshare_tr1", "24.TV.HD.tr"], ["epgshare_tr1", "24.TV.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TVNET.tr",
+      "name": "TVNET",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["TVNET", "TVNET.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TVNET.tr"], ["epgshare_tr1", "TVNET.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "KRTTV.tr",
+      "name": "KRT TV",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["KRT TV", "KRT", "KRT.tr", "KRTTV.tr"],
+      "epg_candidates": [["iptv_epg_tr", "KRTTV.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TRTWorld.tr",
+      "name": "TRT World",
+      "group": "Xəbər və Sənədli",
+      "aliases": ["TRT World", "TRTWorld.tr"],
+      "epg_candidates": [["iptv_epg_tr", "TRTWorld.tr"], ["epgshare_tr1", "TRT.WORLD.HD.tr"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "ChannelOne.ru",
+      "name": "Первый канал",
+      "group": "Rusiya",
+      "aliases": ["Первый канал", "Первый канал HD", "Channel One", "ChannelOne.ru", "PerviyKanal.ru"],
+      "epg_candidates": [["iptvx_lite", "pervy"], ["iptv_epg_ru", "Первыйканал.ru"], ["iptv_epg_ru", "ПервыйканалHD.ru"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "Russia1.ru",
+      "name": "Россия 1",
+      "group": "Rusiya",
+      "aliases": ["Россия 1", "Россия-1", "Россия 1 HD", "Russia 1", "Russia1.ru"],
+      "epg_candidates": [["iptvx_lite", "rossia1"], ["iptv_epg_ru", "Россия1.ru"], ["iptv_epg_ru", "Россия1HD.ru"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "NTV.ru",
+      "name": "НТВ",
+      "group": "Rusiya",
+      "aliases": ["НТВ", "НТВ HD", "NTV", "NTV.ru"],
+      "epg_candidates": [["iptvx_lite", "ntv"], ["iptv_epg_ru", "НТВ.ru"]],
+      "max_streams": 2,
+      "geo_protected": true
+    },
+    {
+      "id": "5Kanal.ru",
+      "name": "Пятый канал",
+      "group": "Rusiya",
+      "aliases": ["Пятый канал", "5 канал", "5 Kanal", "5Kanal.ru"],
+      "epg_candidates": [["iptvx_lite", "5kanal-ru"], ["iptv_epg_ru", "ПятыйКанал.ru"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "RussiaK.ru",
+      "name": "Россия-Культура",
+      "group": "Rusiya",
+      "aliases": ["Россия-Культура", "Россия К", "Культура", "Russia K", "RussiaK.ru"],
+      "epg_candidates": [["iptvx_lite", "kultura"], ["iptv_epg_ru", "РоссияК.ru"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "Russia24.ru",
+      "name": "Россия 24",
+      "group": "Rusiya",
+      "aliases": ["Россия 24", "Россия-24", "Russia 24", "Russia24.ru"],
+      "epg_candidates": [["iptvx_lite", "rossia-24"], ["iptv_epg_ru", "Россия24.ru"]],
+      "max_streams": 2,
+      "geo_protected": false
+    },
+    {
+      "id": "TVCentr.ru",
+      "name": "ТВ Центр",
+      "group": "Rusiya",
+      "aliases": ["ТВ Центр", "ТВЦ", "TV Centr", "TVC", "TVCentr.ru"],
+      "epg_candidates": [["iptvx_lite", "tvcentr"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "RENTV.ru",
+      "name": "РЕН ТВ",
+      "group": "Rusiya",
+      "aliases": ["РЕН ТВ", "Рен ТВ", "РенТВ", "REN TV", "RENTV.ru"],
+      "epg_candidates": [["iptvx_lite", "rentv"], ["iptv_epg_ru", "РЕНТВ.ru"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "STS.ru",
+      "name": "СТС",
+      "group": "Rusiya",
+      "aliases": ["СТС", "СТС HD", "STS", "CTC", "STS.ru"],
+      "epg_candidates": [["iptvx_lite", "sts"], ["iptv_epg_ru", "СТС.ru"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "TNT.ru",
+      "name": "ТНТ",
+      "group": "Rusiya",
+      "aliases": ["ТНТ", "ТНТ HD", "TNT", "TNT.ru"],
+      "epg_candidates": [["iptvx_lite", "tnt"], ["iptv_epg_ru", "ТНТ.ru"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "Domashny.ru",
+      "name": "Домашний",
+      "group": "Rusiya",
+      "aliases": ["Домашний", "Domashny", "Domashniy", "Domashny.ru"],
+      "epg_candidates": [["iptvx_lite", "domashny"], ["iptv_epg_ru", "Домашний.ru"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "TV3.ru",
+      "name": "ТВ-3",
+      "group": "Rusiya",
+      "aliases": ["ТВ-3", "ТВ3", "ТВ 3", "TV-3", "TV3", "TV3.ru"],
+      "epg_candidates": [["iptvx_lite", "tv3-ru"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "Pyatnitsa.ru",
+      "name": "Пятница!",
+      "group": "Rusiya",
+      "aliases": ["Пятница!", "Пятница", "Pyatnitsa", "Friday", "Pyatnitsa.ru"],
+      "epg_candidates": [["iptv_epg_ru", "Пятница.ru"]],
+      "max_streams": 1,
+      "geo_protected": true
+    },
+    {
+      "id": "Zvezda.ru",
+      "name": "Звезда",
+      "group": "Rusiya",
+      "aliases": ["Звезда", "Телеканал Звезда", "Zvezda", "Zvezda.ru"],
+      "epg_candidates": [["iptvx_lite", "zvezda"], ["iptv_epg_ru", "Звезда.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Mir.ru",
+      "name": "МИР",
+      "group": "Rusiya",
+      "aliases": ["МИР", "Мир", "МИР ТВ", "Mir", "Mir.ru"],
+      "epg_candidates": [["iptvx_lite", "mir"], ["iptv_epg_ru", "Мир.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Mir24.ru",
+      "name": "МИР 24",
+      "group": "Rusiya",
+      "aliases": ["МИР 24", "Мир 24", "Mir 24", "Mir24.ru"],
+      "epg_candidates": [["iptvx_lite", "mir-24"], ["iptv_epg_ru", "МИР24.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "OTR.ru",
+      "name": "ОТР",
+      "group": "Rusiya",
+      "aliases": ["ОТР", "OTR", "OTR.ru"],
+      "epg_candidates": [["iptvx_lite", "otr"], ["iptv_epg_ru", "ОТР.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Karusel.ru",
+      "name": "Карусель",
+      "group": "Rusiya",
+      "aliases": ["Карусель", "Karusel", "Karusel.ru"],
+      "epg_candidates": [["iptvx_lite", "karusel"], ["iptv_epg_ru", "Карусель.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "RBK.ru",
+      "name": "РБК",
+      "group": "Rusiya",
+      "aliases": ["РБК", "РБК ТВ", "РБК-ТВ", "RBK", "RBC", "RBK.ru"],
+      "epg_candidates": [["iptvx_lite", "rbk"], ["iptv_epg_ru", "РБК‑ТВ.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Izvestia.ru",
+      "name": "Известия",
+      "group": "Rusiya",
+      "aliases": ["Известия", "ИЗВЕСТИЯ", "IZ.RU", "Izvestia", "Izvestia.ru"],
+      "epg_candidates": [["iptvx_lite", "izvestia"], ["iptv_epg_ru", "Известия.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Moscow24.ru",
+      "name": "Москва 24",
+      "group": "Rusiya",
+      "aliases": ["Москва 24", "Moscow 24", "Moscow24.ru"],
+      "epg_candidates": [["iptv_epg_ru", "Москва24.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "MuzTV.ru",
+      "name": "Муз-ТВ",
+      "group": "Rusiya",
+      "aliases": ["Муз-ТВ", "Муз ТВ", "МузТВ", "Muz TV", "MuzTV.ru"],
+      "epg_candidates": [["iptvx_lite", "muztv"], ["iptv_epg_ru", "МУЗ.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "TNTMusic.ru",
+      "name": "ТНТ Music",
+      "group": "Rusiya",
+      "aliases": ["ТНТ Music", "TNT Music", "TNTMusic.ru"],
+      "epg_candidates": [["iptvx_lite", "tnt-music"], ["iptv_epg_ru", "ТНТMUSIC.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Che.ru",
+      "name": "Че",
+      "group": "Rusiya",
+      "aliases": ["Че", "Че!", "Che", "Che.ru"],
+      "epg_candidates": [["iptvx_lite", "che"], ["iptv_epg_ru", "Че!.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Yu.ru",
+      "name": "Ю",
+      "group": "Rusiya",
+      "aliases": ["Ю", "Ю-ТВ", "Yu", "Yu.ru"],
+      "epg_candidates": [["iptvx_lite", "yu"], ["iptv_epg_ru", "Ю.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    },
+    {
+      "id": "Spas.ru",
+      "name": "Спас",
+      "group": "Rusiya",
+      "aliases": ["Спас", "СПАС", "Spas", "Spas.ru"],
+      "epg_candidates": [["iptvx_lite", "spas"], ["iptv_epg_ru", "СПАС.ru"]],
+      "max_streams": 1,
+      "geo_protected": false
+    }
+  ]
+}
