@@ -1,13 +1,13 @@
-# tvbox
+# az-tr-iptv
 
 Automated IPTV playlist and trimmed XMLTV EPG builder for an Allwinner H6 (`TX6` / BLUWAV X6 PRO) Android 9 TV box. The pipeline filters upstream open-source lists down to five parent-friendly groups (`Azərbaycan`, `İdman`, `Türkiyə`, `Xəbər və Sənədli`, `Rusiya`), checks live video streams with `ffprobe`, keeps `#EXTVLCOPT` playback headers, and writes a compact `epg.xml.gz` containing schedules only for channels in the playlist.
 
 ## Playlist and EPG URLs
 
-Once pushed to GitHub (`mammadow/tvbox`), point Televizo at these two raw URLs:
+Point Televizo at these two auto-updating raw URLs (`mammadow/az-tr-iptv`):
 
-- **Playlist (M3U):** `https://raw.githubusercontent.com/mammadow/tvbox/main/dist/playlist.m3u`
-- **EPG (XMLTV GZ):** `https://raw.githubusercontent.com/mammadow/tvbox/main/dist/epg.xml.gz`
+- **Playlist (M3U):** `https://raw.githubusercontent.com/mammadow/az-tr-iptv/main/dist/playlist.m3u`
+- **EPG (XMLTV GZ):** `https://raw.githubusercontent.com/mammadow/az-tr-iptv/main/dist/epg.xml.gz`
 
 Local fallback copies are also pushed to `/sdcard/Download/tvbox.m3u` and `/sdcard/Download/tvbox-epg.xml.gz` on the TV box.
 

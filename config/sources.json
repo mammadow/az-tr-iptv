@@ -1,6 +1,6 @@
 {
-  "target_playlist_url": "https://raw.githubusercontent.com/mammadow/tvbox/main/dist/playlist.m3u",
-  "target_epg_url": "https://raw.githubusercontent.com/mammadow/tvbox/main/dist/epg.xml.gz",
+  "target_playlist_url": "https://raw.githubusercontent.com/mammadow/az-tr-iptv/main/dist/playlist.m3u",
+  "target_epg_url": "https://raw.githubusercontent.com/mammadow/az-tr-iptv/main/dist/epg.xml.gz",
   "logos_api_url": "https://iptv-org.github.io/api/logos.json",
   "m3u_sources": [
     {
