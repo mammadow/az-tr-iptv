@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-11-29T17:43:49.406278+00:00",
+  "generated_at_utc": "2026-11-29T17:47:00.637081+00:00",
   "mode": "ci",
-  "total_entries": 107,
-  "dropped_count": 25,
+  "total_entries": 111,
+  "dropped_count": 22,
   "dropped": [
     {
       "group": "Azərbaycan",
@@ -61,11 +61,6 @@
     },
     {
       "group": "İdman",
-      "name": "Матч ТВ",
-      "reason": "http_403"
-    },
-    {
-      "group": "İdman",
       "name": "Eurosport 2",
       "reason": "ffmpeg_timeout"
     },
@@ -96,23 +91,13 @@
     },
     {
       "group": "Rusiya",
-      "name": "Первый канал",
-      "reason": "<urlopen error timed out>"
-    },
-    {
-      "group": "Rusiya",
-      "name": "Пятый канал",
-      "reason": "http_403"
-    },
-    {
-      "group": "Rusiya",
-      "name": "Карусель",
-      "reason": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol ("
-    },
-    {
-      "group": "Rusiya",
       "name": "РБК",
       "reason": "http_403"
+    },
+    {
+      "group": "Rusiya",
+      "name": "Москва 24",
+      "reason": "no_upstream_match"
     },
     {
       "group": "Rusiya",
@@ -134,8 +119,8 @@
     "total_unique_channels": 97,
     "matched_epg_channels": 66,
     "written_channel_nodes": 66,
-    "written_programmes": 6646,
-    "epg_gz_bytes": 237420,
+    "written_programmes": 6645,
+    "epg_gz_bytes": 237424,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",

@@ -22,7 +22,7 @@ https://operativmm.az/tvs/space/stream8/index.m3u8
 #EXTINF:-1 tvg-id="MedeniyyetTV.az" tvg-name="Mədəniyyət TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/fc/M%C9%99d%C9%99niyy%C9%99t_TV_logo.png" group-title="Azərbaycan",Mədəniyyət TV
 http://185.32.44.154/medeniyyet/index.m3u8
 #EXTINF:-1 tvg-id="BakuTV.az" tvg-name="Baku TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Baku_TV_%282018%29.png/500px-Baku_TV_%282018%29.png" group-title="Azərbaycan",Baku TV
-https://rtmp.baku.tv/hls/bakutv_1080p.m3u8
+https://rtmp.baku.tv/hls/bakutv.m3u8
 #EXTINF:-1 tvg-id="APATV.az" tvg-name="APA TV" group-title="Azərbaycan",APA TV
 http://stream.apa.tv/apastream/index.m3u8
 #EXTINF:-1 tvg-id="KanalS.az" tvg-name="Kanal S" tvg-logo="https://i.imgur.com/W0JBoSQ.png" group-title="Azərbaycan",Kanal S
@@ -85,7 +85,7 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/b
 http://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="TJKTV.tr" tvg-name="TJK TV" tvg-logo="https://i.ibb.co/PrkXrRn/tjk-tv.png" group-title="İdman",TJK TV
 https://tjktv-live.tjk.org/tjktv_1080p.m3u8
-#EXTINF:-1 tvg-id="MatchTV.ru" tvg-name="Матч ТВ" group-title="İdman",Матч ТВ
+#EXTINF:-1 tvg-id="MatchTV.ru" tvg-name="Матч ТВ" tvg-logo="https://i.imgur.com/kFdooR4.png" group-title="İdman",Матч ТВ
 http://31.148.5.241/kanal_3/index.m3u8
 #EXTINF:-1 tvg-id="Eurosport1.tr" tvg-name="Eurosport 1" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="İdman",Eurosport 1
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.m3u8
@@ -95,6 +95,8 @@ https://trt.daioncdn.net/trt-1/master.m3u8?app=web
 https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="ATV.tr" tvg-name="ATV Türkiye" tvg-logo="https://i.ibb.co/DwFJ0vn/atv.png" group-title="Türkiyə",ATV Türkiye
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/atvhd.m3u8
+#EXTINF:-1 tvg-id="ATV.tr" tvg-name="ATV Türkiye (Ehtiyat)" tvg-logo="https://i.ibb.co/DwFJ0vn/atv.png" group-title="Türkiyə",ATV Türkiye (Ehtiyat)
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8
 #EXTINF:-1 tvg-id="KanalD.tr" tvg-name="Kanal D" tvg-logo="https://i.imgur.com/9o1atM6.png" group-title="Türkiyə",Kanal D
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/kanaldhd.m3u8
 #EXTINF:-1 tvg-id="KanalD.tr" tvg-name="Kanal D (Ehtiyat)" tvg-logo="https://i.imgur.com/9o1atM6.png" group-title="Türkiyə",Kanal D (Ehtiyat)
@@ -107,8 +109,10 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/s
 https://dogus.daioncdn.net/startv/startv.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9
 #EXTINF:-1 tvg-id="StarTV.tr" tvg-name="Star TV (Ehtiyat)" tvg-logo="https://i.imgur.com/9O3DHRB.png" group-title="Türkiyə",Star TV (Ehtiyat)
 https://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4co5
-#EXTINF:-1 tvg-id="NOWTV.tr" tvg-name="NOW" tvg-logo="https://i.ibb.co/QvTPfhs/now.png" group-title="Türkiyə",NOW
+#EXTINF:-1 tvg-id="NOWTV.tr" tvg-name="NOW" tvg-logo="https://i.imgur.com/5EYjWK7.png" group-title="Türkiyə",NOW
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/nowhd.m3u8
+#EXTINF:-1 tvg-id="NOWTV.tr" tvg-name="NOW (Ehtiyat)" tvg-logo="https://i.imgur.com/5EYjWK7.png" group-title="Türkiyə",NOW (Ehtiyat)
+https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8
 #EXTINF:-1 tvg-id="TV8.tr" tvg-name="TV8" tvg-logo="https://i.ibb.co/Kr5SFY1/tv8.png" group-title="Türkiyə",TV8
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tv8hd.m3u8
 #EXTINF:-1 tvg-id="Kanal7.tr" tvg-name="Kanal 7" tvg-logo="https://i.ibb.co/dcC9pzY/kanal-7.png" group-title="Türkiyə",Kanal 7
@@ -136,7 +140,7 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/t
 #EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik" tvg-logo="https://i.imgur.com/fIVFCEd.png" group-title="Türkiyə",TRT Müzik
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="EuroD.tr" tvg-name="Euro D" tvg-logo="https://i.ibb.co/jMQTJmh/euro-d.png" group-title="Türkiyə",Euro D
-http://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8
+http://live.duhnet.tv/S2/HLS_LIVE/eurodnp/track_4_1000/playlist.m3u8
 #EXTINF:-1 tvg-id="ShowTurk.tr" tvg-name="Show Türk" tvg-logo="https://i.ibb.co/rtCJSqm/show-turk.png" group-title="Türkiyə",Show Türk
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/showturkhd.m3u8
 #EXTINF:-1 tvg-id="TRTHaber.tr" tvg-name="TRT Haber" tvg-logo="https://i.ibb.co/NCvRHC3/trt-haber.png" group-title="Xəbər və Sənədli",TRT Haber
@@ -154,9 +158,9 @@ https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
 #EXTINF:-1 tvg-id="SZC.tr" tvg-name="Sözcü TV" tvg-logo="https://i.imgur.com/BxpdvsG.png" group-title="Xəbər və Sənədli",Sözcü TV
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/szchd.m3u8
 #EXTINF:-1 tvg-id="HalkTV.tr" tvg-name="Halk TV" tvg-logo="https://i.ibb.co/DYhmg6k/halk-tv.png" group-title="Xəbər və Sənədli",Halk TV
-https://halktv.daioncdn.net/halktv/halktv_1080p.m3u8?app=c86957d3-74a7-44da-9ad2-dc358c769609
+https://halktv-live.daioncdn.net/halktv/halktv.m3u8
 #EXTINF:-1 tvg-id="HaberGlobal.tr" tvg-name="Haber Global" tvg-logo="https://i.ibb.co/4ZpZWkf/haber-global.png" group-title="Xəbər və Sənədli",Haber Global
-https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8
+https://tv.ensonhaber.com/haberglobal/haberglobal_720p.m3u8
 #EXTINF:-1 tvg-id="TV100.tr" tvg-name="TV100" tvg-logo="https://i.ibb.co/zZnBCWt/tv100.png" group-title="Xəbər və Sənədli",TV100
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tv100hd.m3u8
 #EXTINF:-1 tvg-id="BloombergHT.tr" tvg-name="Bloomberg HT" tvg-logo="https://i.ibb.co/PTNvZkD/bloomberg-ht.png" group-title="Xəbər və Sənədli",Bloomberg HT
@@ -173,17 +177,19 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/t
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/krthd.m3u8
 #EXTINF:-1 tvg-id="TRTWorld.tr" tvg-name="TRT World" tvg-logo="https://i.imgur.com/JEA2xpv.png" group-title="Xəbər və Sənədli",TRT World
 https://tv-trtworld.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-id="ChannelOne.ru" tvg-name="Первый канал" tvg-logo="https://i.imgur.com/RUSX0rX.png" group-title="Rusiya",Первый канал
+#EXTINF:-1 tvg-id="ChannelOne.ru" tvg-name="Первый канал" tvg-logo="https://i.imgur.com/1IqCGe9.png" group-title="Rusiya",Первый канал
 http://31.148.5.241/kanal_1/index.m3u8
 #EXTINF:-1 tvg-id="Russia1.ru" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1
 http://31.148.5.241/kanal_2/index.m3u8
+#EXTINF:-1 tvg-id="Russia1.ru" tvg-name="Россия 1 (Ehtiyat)" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1 (Ehtiyat)
+http://176.118.197.101/RossiyaHD/index.m3u8
 #EXTINF:-1 tvg-id="NTV.ru" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Rusiya",НТВ
 https://cdn.ntv.ru/ntv7/playlist.m3u8
 #EXTINF:-1 tvg-id="NTV.ru" tvg-name="НТВ (Ehtiyat)" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Rusiya",НТВ (Ehtiyat)
 https://cdn.ntv.ru/ntv4/playlist.m3u8
-#EXTINF:-1 tvg-id="5Kanal.ru" tvg-name="Пятый канал" group-title="Rusiya",Пятый канал
+#EXTINF:-1 tvg-id="5Kanal.ru" tvg-name="Пятый канал" tvg-logo="https://i.imgur.com/u8Q69D9.png" group-title="Rusiya",Пятый канал
 http://31.148.5.241/kanal_5/index.m3u8
-#EXTINF:-1 tvg-id="RussiaK.ru" tvg-name="Россия-Культура" tvg-logo="https://i.imgur.com/S12gaLc.png" group-title="Rusiya",Россия-Культура
+#EXTINF:-1 tvg-id="RussiaK.ru" tvg-name="Россия-Культура" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png" group-title="Rusiya",Россия-Культура
 http://31.148.5.241/kanal_6/index.m3u8
 #EXTINF:-1 tvg-id="Russia24.ru" tvg-name="Россия 24" tvg-logo="https://i.imgur.com/tpqsFzm.png" group-title="Rusiya",Россия 24
 http://31.148.5.241/kanal_7/index.m3u8
@@ -201,15 +207,15 @@ http://31.148.5.241/kanal_14/index.m3u8
 http://31.148.5.241/kanal_15/index.m3u8
 #EXTINF:-1 tvg-id="Pyatnitsa.ru" tvg-name="Пятница!" tvg-logo="https://i.imgur.com/UfmlXxe.png" group-title="Rusiya",Пятница!
 http://31.148.5.241/kanal_16/index.m3u8
-#EXTINF:-1 tvg-id="Zvezda.ru" tvg-name="Звезда" tvg-logo="https://i.imgur.com/c0L0ncA.png" group-title="Rusiya",Звезда
-https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8
+#EXTINF:-1 tvg-id="Zvezda.ru" tvg-name="Звезда" tvg-logo="https://i.imgur.com/4PAcpfM.png" group-title="Rusiya",Звезда
+https://tvzvezda.bonus-tv.ru/cdn/tvzvezda/playlist.m3u8
 #EXTINF:-1 tvg-id="Mir.ru" tvg-name="МИР" tvg-logo="https://i.imgur.com/L2slsbG.png" group-title="Rusiya",МИР
 http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv_2500/playlist.m3u8
 #EXTINF:-1 tvg-id="Mir24.ru" tvg-name="МИР 24" tvg-logo="https://i.imgur.com/dj9c8Yd.png" group-title="Rusiya",МИР 24
 http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8
 #EXTINF:-1 tvg-id="OTR.ru" tvg-name="ОТР" tvg-logo="https://i.imgur.com/QyZvT3e.png" group-title="Rusiya",ОТР
 http://31.148.5.241/kanal_9/index.m3u8
-#EXTINF:-1 tvg-id="Karusel.ru" tvg-name="Карусель" group-title="Rusiya",Карусель
+#EXTINF:-1 tvg-id="Karusel.ru" tvg-name="Карусель" tvg-logo="https://i.imgur.com/4fFMlVq.png" group-title="Rusiya",Карусель
 http://31.148.5.241/kanal_8/index.m3u8
 #EXTINF:-1 tvg-id="Izvestia.ru" tvg-name="Известия" tvg-logo="https://i.imgur.com/r5HzA6J.png" group-title="Rusiya",Известия
 http://igi-hls.cdnvideo.ru/igi/igi_tcode/playlist.m3u8
