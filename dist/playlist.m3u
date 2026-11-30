@@ -46,7 +46,7 @@ https://stream.ftv.az/live/ftv.m3u8
 #EXTINF:-1 tvg-id="GunAZTV.az" tvg-name="GunAZ TV" group-title="Azərbaycan",GunAZ TV
 https://tv.gunaz.tv/hls/live.m3u8
 #EXTINF:-1 tvg-id="KNMusicTV.az" tvg-name="KN Music TV" tvg-logo="https://www.knmusictv.com/wp-content/uploads/2026/01/LOGO2112.png" group-title="Azərbaycan",KN Music TV
-https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8
+https://cdn4.yayin.com.tr/kntv/video.m3u8
 #EXTINF:-1 tvg-id="KonulTV.az" tvg-name="Konul TV" group-title="Azərbaycan",Konul TV
 http://cdn-konultvazerbaijan.yayin.com.tr/konultvazerbaijan/konultvazerbaijan/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="MusicAzerbaijan.az" tvg-name="Music Azerbaijan" group-title="Azərbaycan",Music Azerbaijan
@@ -89,6 +89,8 @@ https://tjktv-live.tjk.org/tjktv_1080p.m3u8
 http://31.148.5.241/kanal_3/index.m3u8
 #EXTINF:-1 tvg-id="Eurosport1.tr" tvg-name="Eurosport 1" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="İdman",Eurosport 1
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_1/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="Eurosport2.tr" tvg-name="Eurosport 2" tvg-logo="https://i.imgur.com/f56dHgR.png" group-title="İdman",Eurosport 2
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/eurosport_2/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="TRT1.tr" tvg-name="TRT 1" tvg-logo="https://i.imgur.com/j786OLG.png" group-title="Türkiyə",TRT 1
 https://trt.daioncdn.net/trt-1/master.m3u8?app=web
 #EXTINF:-1 tvg-id="TRT1.tr" tvg-name="TRT 1 (Ehtiyat)" tvg-logo="https://i.imgur.com/j786OLG.png" group-title="Türkiyə",TRT 1 (Ehtiyat)
@@ -160,7 +162,7 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/s
 #EXTINF:-1 tvg-id="HalkTV.tr" tvg-name="Halk TV" tvg-logo="https://i.ibb.co/DYhmg6k/halk-tv.png" group-title="Xəbər və Sənədli",Halk TV
 https://halktv-live.daioncdn.net/halktv/halktv.m3u8
 #EXTINF:-1 tvg-id="HaberGlobal.tr" tvg-name="Haber Global" tvg-logo="https://i.ibb.co/4ZpZWkf/haber-global.png" group-title="Xəbər və Sənədli",Haber Global
-https://tv.ensonhaber.com/haberglobal/haberglobal.m3u8
+https://tv.ensonhaber.com/haberglobal/haberglobal_720p.m3u8
 #EXTINF:-1 tvg-id="TV100.tr" tvg-name="TV100" tvg-logo="https://i.ibb.co/zZnBCWt/tv100.png" group-title="Xəbər və Sənədli",TV100
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tv100hd.m3u8
 #EXTINF:-1 tvg-id="BloombergHT.tr" tvg-name="Bloomberg HT" tvg-logo="https://i.ibb.co/PTNvZkD/bloomberg-ht.png" group-title="Xəbər və Sənədli",Bloomberg HT
@@ -180,8 +182,6 @@ https://tv-trtworld.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="ChannelOne.ru" tvg-name="Первый канал" tvg-logo="https://i.imgur.com/1IqCGe9.png" group-title="Rusiya",Первый канал
 http://31.148.5.241/kanal_1/index.m3u8
 #EXTINF:-1 tvg-id="Russia1.ru" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1
-http://176.118.197.101/RossiyaHD/index.m3u8
-#EXTINF:-1 tvg-id="Russia1.ru" tvg-name="Россия 1 (Ehtiyat)" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1 (Ehtiyat)
 http://31.148.5.241/kanal_2/index.m3u8
 #EXTINF:-1 tvg-id="NTV.ru" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Rusiya",НТВ
 https://cdn.ntv.ru/ntv7/playlist.m3u8
@@ -209,8 +209,8 @@ http://31.148.5.241/kanal_15/index.m3u8
 http://s7.merlive.am/Pyatnica/index.m3u8
 #EXTINF:-1 tvg-id="Pyatnitsa.ru" tvg-name="Пятница! (Ehtiyat)" tvg-logo="https://i.imgur.com/UfmlXxe.png" group-title="Rusiya",Пятница! (Ehtiyat)
 http://31.148.5.241/kanal_16/index.m3u8
-#EXTINF:-1 tvg-id="Zvezda.ru" tvg-name="Звезда" tvg-logo="https://i.imgur.com/4PAcpfM.png" group-title="Rusiya",Звезда
-https://tvzvezda.bonus-tv.ru/cdn/tvzvezda/playlist.m3u8
+#EXTINF:-1 tvg-id="Zvezda.ru" tvg-name="Звезда" tvg-logo="https://i.imgur.com/c0L0ncA.png" group-title="Rusiya",Звезда
+https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8
 #EXTINF:-1 tvg-id="Mir.ru" tvg-name="МИР" tvg-logo="https://i.imgur.com/L2slsbG.png" group-title="Rusiya",МИР
 http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv_2500/playlist.m3u8
 #EXTINF:-1 tvg-id="Mir24.ru" tvg-name="МИР 24" tvg-logo="https://i.imgur.com/dj9c8Yd.png" group-title="Rusiya",МИР 24
