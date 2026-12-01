@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-11-30T12:11:14.826711+00:00",
+  "generated_at_utc": "2026-12-01T19:52:26.631832+00:00",
   "mode": "ci",
   "total_entries": 115,
-  "dropped_count": 18,
+  "dropped_count": 17,
   "dropped": [
     {
       "group": "Azərbaycan",
@@ -70,11 +70,6 @@
       "reason": "http_403"
     },
     {
-      "group": "Türkiyə",
-      "name": "ATV Avrupa",
-      "reason": "http_403; http_503"
-    },
-    {
       "group": "Xəbər və Sənədli",
       "name": "TRT Belgesel",
       "reason": "http_403; http_503"
@@ -97,13 +92,17 @@
   ],
   "epg": {
     "total_unique_channels": 101,
-    "matched_epg_channels": 66,
-    "written_channel_nodes": 66,
-    "written_programmes": 8271,
-    "epg_gz_bytes": 459683,
+    "matched_epg_channels": 69,
+    "written_channel_nodes": 69,
+    "written_programmes": 9219,
+    "epg_gz_bytes": 500119,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
+      "IctimaiTV.az": "iptvx_lite:ictimai-tv",
+      "XezerTV.az": "iptvx_lite:xezer",
+      "MedeniyyetTV.az": "iptvx_lite:medeniyyet",
       "VostokTV.az": "iptvx_lite:vostok-tv",
+      "IdmanTV.az": "iptvx_lite:idman",
       "TRTSpor.tr": "iptv_epg_tr:TRTSPOR.tr",
       "ASpor.tr": "iptv_epg_tr:ASpor.tr",
       "beINSportsHaber.tr": "epgshare_tr1:beIN.SPORTS.HABER.HD.tr",
@@ -157,7 +156,6 @@
       "Domashny.ru": "iptvx_lite:domashny",
       "TV3.ru": "iptvx_lite:tv3-ru",
       "Pyatnitsa.ru": "iptv_epg_ru:Пятница.ru",
-      "Zvezda.ru": "iptvx_lite:zvezda",
       "Mir.ru": "iptvx_lite:mir",
       "Mir24.ru": "iptvx_lite:mir-24",
       "OTR.ru": "iptvx_lite:otr",
