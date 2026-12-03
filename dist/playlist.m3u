@@ -43,8 +43,6 @@ http://live.azstartv.com/azstar/smil:azstar.smil/playlist.m3u8
 https://v2.catcast.tv/content/50634/seg-25745099-v1-a1/index.m3u8
 #EXTINF:-1 tvg-id="FTV.az" tvg-name="FTV" group-title="Azərbaycan",FTV
 https://stream.ftv.az/live/ftv.m3u8
-#EXTINF:-1 tvg-id="GunAZTV.az" tvg-name="GunAZ TV" group-title="Azərbaycan",GunAZ TV
-https://tv.gunaz.tv/hls/live.m3u8
 #EXTINF:-1 tvg-id="KNMusicTV.az" tvg-name="KN Music TV" tvg-logo="https://www.knmusictv.com/wp-content/uploads/2026/01/LOGO2112.png" group-title="Azərbaycan",KN Music TV
 https://cdn4.yayin.com.tr/kntv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="MusicAzerbaijan.az" tvg-name="Music Azerbaijan" group-title="Azərbaycan",Music Azerbaijan
@@ -81,8 +79,8 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/a
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/beinsportshaber.m3u8
 #EXTINF:-1 tvg-id="FBTV.tr" tvg-name="FB TV" tvg-logo="https://i.imgur.com/qBVqtYd.png" group-title="İdman",FB TV
 http://1hskrdto.rocketcdn.com/fenerbahcetv.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="TJKTV.tr" tvg-name="TJK TV" tvg-logo="https://i.imgur.com/3zHdkYG.png" group-title="İdman",TJK TV
-https://tjktv-live.tjk.org/tjktv.m3u8
+#EXTINF:-1 tvg-id="TJKTV.tr" tvg-name="TJK TV" tvg-logo="https://i.ibb.co/PrkXrRn/tjk-tv.png" group-title="İdman",TJK TV
+https://tjktv-live.tjk.org/tjktv_1080p.m3u8
 #EXTINF:-1 tvg-id="MatchTV.ru" tvg-name="Матч ТВ" tvg-logo="https://i.imgur.com/kFdooR4.png" group-title="İdman",Матч ТВ
 http://31.148.5.241/kanal_3/index.m3u8
 #EXTINF:-1 tvg-id="Eurosport1.tr" tvg-name="Eurosport 1" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="İdman",Eurosport 1
@@ -131,12 +129,14 @@ https://cdn-evacoder-tv.facecast.io/evacoder_hls_hi/CkxfR1xNUAJwTgtXTBZTAJli/ind
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tlchd.m3u8
 #EXTINF:-1 tvg-id="DMAX.tr" tvg-name="DMAX" tvg-logo="https://i.ibb.co/1LH22gK/dmax.png" group-title="Türkiyə",DMAX
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/dmaxhd.m3u8
+#EXTINF:-1 tvg-id="TRT2.tr" tvg-name="TRT 2" tvg-logo="https://i.imgur.com/lNWrOE2.png" group-title="Türkiyə",TRT 2
+https://tv-trt2.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTTurk.tr" tvg-name="TRT Türk" tvg-logo="https://i.imgur.com/OSTOQNw.png" group-title="Türkiyə",TRT Türk
 https://tv-trtturk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTAvaz.tr" tvg-name="TRT Avaz" tvg-logo="https://i.imgur.com/VhTwXu5.png" group-title="Türkiyə",TRT Avaz
 https://tv-trtavaz.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTCocuk.tr" tvg-name="TRT Çocuk" tvg-logo="https://i.imgur.com/QLFmD6d.png" group-title="Türkiyə",TRT Çocuk
-https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/trtcocukhd.m3u8
 #EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik" tvg-logo="https://i.imgur.com/fIVFCEd.png" group-title="Türkiyə",TRT Müzik
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="EuroD.tr" tvg-name="Euro D" tvg-logo="https://i.ibb.co/jMQTJmh/euro-d.png" group-title="Türkiyə",Euro D
@@ -151,8 +151,8 @@ https://tv-trthaber.medya.trt.com.tr/master.m3u8
 https://tv-trthaber.medya.trt.com.tr/master_720.m3u8
 #EXTINF:-1 tvg-id="HaberturkTV.tr" tvg-name="Habertürk" tvg-logo="https://i.ibb.co/5GmcTH9/haberturk.png" group-title="Xəbər və Sənədli",Habertürk
 https://tv.ensonhaber.com/haberturk/haberturk.m3u8
-#EXTINF:-1 tvg-id="NTV.tr" tvg-name="NTV Türkiye" tvg-logo="https://i.ibb.co/gRR1zpm/ntv.png" group-title="Xəbər və Sənədli",NTV Türkiye
-http://dygvideo.dygdigital.com/live/hls/ntv4puhu?m3u8
+#EXTINF:-1 tvg-id="NTV.tr" tvg-name="NTV Türkiye" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/NTV_%28Turkey%29_logo.svg/960px-NTV_%28Turkey%29_logo.svg.png" group-title="Xəbər və Sənədli",NTV Türkiye
+https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web
 #EXTINF:-1 tvg-id="CNNTurk.tr" tvg-name="CNN Türk" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/CNN_T%C3%BCrk_logo.svg/960px-CNN_T%C3%BCrk_logo.svg.png" group-title="Xəbər və Sənədli",CNN Türk
 http://85.117.61.84/cnnturk/index.m3u8
 #EXTINF:-1 tvg-id="AHaber.tr" tvg-name="A Haber" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png" group-title="Xəbər və Sənədli",A Haber
@@ -171,8 +171,6 @@ https://tv.ensonhaber.com/bloomberght/bloomberght.m3u8
 https://canli.tgrthaber.com/tgrt.m3u8
 #EXTINF:-1 tvg-id="UlkeTV.tr" tvg-name="Ülke TV" tvg-logo="https://i.ibb.co/zG9kTh6/ulke-tv.png" group-title="Xəbər və Sənədli",Ülke TV
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/ulketvhd.m3u8
-#EXTINF:-1 tvg-id="24TV.tr" tvg-name="24 TV" tvg-logo="https://i.imgur.com/8FO41es.png" group-title="Xəbər və Sənədli",24 TV
-https://turkmedya-live.ercdn.net/tv24/tv24.m3u8
 #EXTINF:-1 tvg-id="TVNET.tr" tvg-name="TVNET" tvg-logo="https://i.ibb.co/2jtzN6F/tvnet.png" group-title="Xəbər və Sənədli",TVNET
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tvnethd.m3u8
 #EXTINF:-1 tvg-id="KRTTV.tr" tvg-name="KRT TV" tvg-logo="https://i.imgur.com/9ZKqdQJ.png" group-title="Xəbər və Sənədli",KRT TV

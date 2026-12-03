@@ -1,19 +1,19 @@
 # IPTV Playlist Build Status
 
-- **Updated:** 2026-12-01 19:52 UTC
+- **Updated:** 2026-12-03 01:01 UTC
 - **Mode:** `ci`
-- **Total Playlist Entries:** 115
-- **EPG Coverage:** 69/101 unique channels (68.3%)
-- **EPG Programmes:** 9219 (`dist/epg.xml.gz`, 488.4 KB)
+- **Total Playlist Entries:** 114
+- **EPG Coverage:** 69/100 unique channels (69.0%)
+- **EPG Programmes:** 8602 (`dist/epg.xml.gz`, 468.1 KB)
 
 ## Channels by Group
 
 | Group | Entries |
 |---|---:|
-| Azərbaycan | 33 |
+| Azərbaycan | 32 |
 | İdman | 11 |
-| Türkiyə | 28 |
-| Xəbər və Sənədli | 17 |
+| Türkiyə | 29 |
+| Xəbər və Sənədli | 16 |
 | Rusiya | 26 |
 
 ## Live Channel Details
@@ -21,120 +21,119 @@
 | Group | Channel | TVG-ID | Source | Height | Latency (ms) | EPG |
 |---|---|---|---|---:|---:|---|
 | Azərbaycan | AzTV | `AzTV.az` | `ci_geo_preserved` | - | 0 | `iptvx_lite:aztv` |
-| Azərbaycan | AzTV (Ehtiyat) | `AzTV.az` | `iptv_org_az` | 720p | 1854 | `iptvx_lite:aztv` |
+| Azərbaycan | AzTV (Ehtiyat) | `AzTV.az` | `iptv_org_az` | 720p | 1258 | `iptvx_lite:aztv` |
 | Azərbaycan | İctimai TV | `IctimaiTV.az` | `ci_geo_preserved` | - | 0 | `iptvx_lite:ictimai-tv` |
-| Azərbaycan | ATV | `AzadTV.az` | `iptv_org_az` | 1080p | 6337 | `-` |
-| Azərbaycan | Xəzər TV | `XezerTV.az` | `curated_fallback` | 1080p | 1294 | `iptvx_lite:xezer` |
+| Azərbaycan | ATV | `AzadTV.az` | `iptv_org_az` | 1080p | 5184 | `-` |
+| Azərbaycan | Xəzər TV | `XezerTV.az` | `curated_fallback` | 1080p | 1188 | `iptvx_lite:xezer` |
 | Azərbaycan | ARB | `ARB.az` | `ci_geo_preserved` | - | 0 | `-` |
 | Azərbaycan | ARB (Ehtiyat) | `ARB.az` | `ci_geo_preserved` | - | 0 | `-` |
 | Azərbaycan | ARB 24 | `ARB24.az` | `ci_geo_preserved` | - | 0 | `-` |
-| Azərbaycan | ARB 24 (Ehtiyat) | `ARB24.az` | `iptv_org_az` | 1080p | 1095 | `-` |
-| Azərbaycan | Space TV | `SpaceTV.az` | `iptv_org_az` | 1080p | 1170 | `-` |
+| Azərbaycan | ARB 24 (Ehtiyat) | `ARB24.az` | `iptv_org_az` | 1080p | 1056 | `-` |
+| Azərbaycan | Space TV | `SpaceTV.az` | `iptv_org_az` | 1080p | 1154 | `-` |
 | Azərbaycan | Mədəniyyət TV | `MedeniyyetTV.az` | `ci_geo_preserved` | - | 0 | `iptvx_lite:medeniyyet` |
-| Azərbaycan | Baku TV | `BakuTV.az` | `iptv_org_az` | 1080p | 1761 | `-` |
-| Azərbaycan | APA TV | `APATV.az` | `iptv_org_az` | 1080p | 3989 | `-` |
-| Azərbaycan | Kanal S | `KanalS.az` | `free_tv_az` | 1080p | 6258 | `-` |
-| Azərbaycan | Kəpəz TV | `KapazTV.az` | `iptv_org_az` | 540p | 10464 | `-` |
-| Azərbaycan | EL TV | `ELTV.az` | `iptv_org_az` | 360p | 11773 | `-` |
-| Azərbaycan | AnewZ TV | `AnewZTV.az` | `iptv_org_az` | 1080p | 3962 | `-` |
-| Azərbaycan | Ayaz TV | `AyazTV.az` | `iptv_org_az` | 1080p | 2036 | `-` |
-| Azərbaycan | AzStarTV | `AzStarTV.ca` | `free_tv_az` | 1080p | 1273 | `-` |
-| Azərbaycan | Balacan TV | `BalacanTV.az` | `iptv_org_az` | 720p | 4858 | `-` |
-| Azərbaycan | FTV | `FTV.az` | `iptv_org_az` | 720p | 1821 | `-` |
-| Azərbaycan | GunAZ TV | `GunAZTV.az` | `iptv_org_az` | 1080p | 2540 | `-` |
-| Azərbaycan | KN Music TV | `KNMusicTV.az` | `iptv_org_az` | 1080p | 3551 | `-` |
-| Azərbaycan | Music Azerbaijan | `MusicAzerbaijan.az` | `iptv_org_az` | 720p | 3420 | `-` |
-| Azərbaycan | Now Music AZ | `NowMusicAZ.az` | `iptv_org_az` | 720p | 3868 | `-` |
-| Azərbaycan | Ses TV | `SesTV.az` | `iptv_org_az` | 720p | 1850 | `-` |
-| Azərbaycan | Shirvan TV | `ShirvanTV.az` | `iptv_org_az` | 720p | 4365 | `-` |
-| Azərbaycan | Show Plus TV | `ShowPlusTV.az` | `iptv_org_az` | 1080p | 1914 | `-` |
-| Azərbaycan | Son Umid TV | `SonUmidTV.az` | `iptv_org_az` | 720p | 3558 | `-` |
-| Azərbaycan | Ulduz Music AZ | `UlduzMusicAZ.az` | `iptv_org_az` | 720p | 4403 | `-` |
-| Azərbaycan | Vilayet TV | `VilayetTV.az` | `iptv_org_az` | 720p | 4038 | `-` |
-| Azərbaycan | Vostok TV | `VostokTV.az` | `iptv_org_az` | 576p | 3089 | `iptvx_lite:vostok-tv` |
-| Azərbaycan | Zahra TV | `ZahraTV.az` | `iptv_org_az` | 720p | 2885 | `-` |
+| Azərbaycan | Baku TV | `BakuTV.az` | `iptv_org_az` | 1080p | 4613 | `-` |
+| Azərbaycan | APA TV | `APATV.az` | `iptv_org_az` | 1080p | 3216 | `-` |
+| Azərbaycan | Kanal S | `KanalS.az` | `free_tv_az` | 1080p | 5675 | `-` |
+| Azərbaycan | Kəpəz TV | `KapazTV.az` | `iptv_org_az` | 540p | 2042 | `-` |
+| Azərbaycan | EL TV | `ELTV.az` | `iptv_org_az` | 360p | 5873 | `-` |
+| Azərbaycan | AnewZ TV | `AnewZTV.az` | `iptv_org_az` | 1080p | 3306 | `-` |
+| Azərbaycan | Ayaz TV | `AyazTV.az` | `iptv_org_az` | 1080p | 958 | `-` |
+| Azərbaycan | AzStarTV | `AzStarTV.ca` | `free_tv_az` | 1080p | 812 | `-` |
+| Azərbaycan | Balacan TV | `BalacanTV.az` | `iptv_org_az` | 720p | 3216 | `-` |
+| Azərbaycan | FTV | `FTV.az` | `iptv_org_az` | 720p | 1817 | `-` |
+| Azərbaycan | KN Music TV | `KNMusicTV.az` | `iptv_org_az` | 1080p | 3219 | `-` |
+| Azərbaycan | Music Azerbaijan | `MusicAzerbaijan.az` | `iptv_org_az` | 720p | 2813 | `-` |
+| Azərbaycan | Now Music AZ | `NowMusicAZ.az` | `iptv_org_az` | 720p | 3392 | `-` |
+| Azərbaycan | Ses TV | `SesTV.az` | `iptv_org_az` | 720p | 1536 | `-` |
+| Azərbaycan | Shirvan TV | `ShirvanTV.az` | `iptv_org_az` | 720p | 3449 | `-` |
+| Azərbaycan | Show Plus TV | `ShowPlusTV.az` | `iptv_org_az` | 1080p | 905 | `-` |
+| Azərbaycan | Son Umid TV | `SonUmidTV.az` | `iptv_org_az` | 720p | 2563 | `-` |
+| Azərbaycan | Ulduz Music AZ | `UlduzMusicAZ.az` | `iptv_org_az` | 720p | 3577 | `-` |
+| Azərbaycan | Vilayet TV | `VilayetTV.az` | `iptv_org_az` | 720p | 3006 | `-` |
+| Azərbaycan | Vostok TV | `VostokTV.az` | `iptv_org_az` | 576p | 2732 | `iptvx_lite:vostok-tv` |
+| Azərbaycan | Zahra TV | `ZahraTV.az` | `iptv_org_az` | 720p | 1915 | `-` |
 | İdman | CBC Sport | `CBCSport.az` | `ci_geo_preserved` | - | 0 | `-` |
 | İdman | İdman TV | `IdmanTV.az` | `ci_geo_preserved` | - | 0 | `iptvx_lite:idman` |
 | İdman | TRT Spor | `TRTSpor.tr` | `ci_geo_preserved` | - | 0 | `iptv_epg_tr:TRTSPOR.tr` |
-| İdman | A Spor | `ASpor.tr` | `ci_geo_preserved` | - | 0 | `iptv_epg_tr:ASpor.tr` |
-| İdman | A Spor (Ehtiyat) | `ASpor.tr` | `curated_fallback` | 720p | 2649 | `iptv_epg_tr:ASpor.tr` |
-| İdman | beIN Sports Haber | `beINSportsHaber.tr` | `curated_fallback` | 1080p | 1589 | `epgshare_tr1:beIN.SPORTS.HABER.HD.tr` |
-| İdman | FB TV | `FBTV.tr` | `iptv_org_tr` | 720p | 3036 | `iptv_epg_tr:FBTV.tr` |
-| İdman | TJK TV | `TJKTV.tr` | `iptv_org_tr` | 1080p | 7895 | `-` |
-| İdman | Матч ТВ | `MatchTV.ru` | `curated_fallback` | 1080p | 6303 | `iptvx_lite:match-tv` |
-| İdman | Eurosport 1 | `Eurosport1.tr` | `iptv_org_sports` | 1080p | 3803 | `iptv_epg_tr:Eurosport1.tr` |
-| İdman | Eurosport 2 | `Eurosport2.tr` | `iptv_org_sports` | 1080p | 3749 | `iptv_epg_tr:Eurosport2.tr` |
-| Türkiyə | TRT 1 | `TRT1.tr` | `qazim_all` | 1440p | 3440 | `iptv_epg_tr:TRT1.tr` |
-| Türkiyə | TRT 1 (Ehtiyat) | `TRT1.tr` | `ci_geo_preserved` | - | 0 | `iptv_epg_tr:TRT1.tr` |
-| Türkiyə | ATV Türkiye | `ATV.tr` | `curated_fallback` | 720p | 1477 | `iptv_epg_tr:ATV.tr` |
-| Türkiyə | ATV Türkiye (Ehtiyat) | `ATV.tr` | `qazim_all` | 1080p | 9027 | `iptv_epg_tr:ATV.tr` |
-| Türkiyə | Kanal D | `KanalD.tr` | `curated_fallback` | 1080p | 1725 | `iptv_epg_tr:KanalD.tr` |
-| Türkiyə | Kanal D (Ehtiyat) | `KanalD.tr` | `iptv_org_tr` | 1080p | 4318 | `iptv_epg_tr:KanalD.tr` |
-| Türkiyə | Show TV | `ShowTV.tr` | `qazim_all` | 1080p | 3621 | `iptv_epg_tr:ShowTV.tr` |
-| Türkiyə | Show TV (Ehtiyat) | `ShowTV.tr` | `curated_fallback` | 720p | 2134 | `iptv_epg_tr:ShowTV.tr` |
-| Türkiyə | Star TV | `StarTV.tr` | `qazim_all` | 720p | 3942 | `iptv_epg_tr:StarTV.tr` |
-| Türkiyə | Star TV (Ehtiyat) | `StarTV.tr` | `iptv_org_tr` | 720p | 4633 | `iptv_epg_tr:StarTV.tr` |
-| Türkiyə | NOW | `NOWTV.tr` | `curated_fallback` | 1080p | 1545 | `iptv_epg_tr:NOWTV.tr` |
-| Türkiyə | NOW (Ehtiyat) | `NOWTV.tr` | `ci_geo_preserved` | - | 0 | `iptv_epg_tr:NOWTV.tr` |
-| Türkiyə | TV8 | `TV8.tr` | `curated_fallback` | 1080p | 1602 | `iptv_epg_tr:TV8.tr` |
-| Türkiyə | Kanal 7 | `Kanal7.tr` | `curated_fallback` | 1080p | 1504 | `iptv_epg_tr:KANAL7.tr` |
-| Türkiyə | Beyaz TV | `BeyazTV.tr` | `qazim_all` | 1080p | 4403 | `iptv_epg_tr:BEYAZTV.tr` |
-| Türkiyə | Teve2 | `Teve2.tr` | `rideordie16_tr` | 720p | 2360 | `iptv_epg_tr:Teve2.tr` |
-| Türkiyə | A2 | `A2.tr` | `curated_fallback` | 720p | 1530 | `iptv_epg_tr:A2.tr` |
-| Türkiyə | A2 (Ehtiyat) | `A2.tr` | `iptv_org_tr` | 1080p | 5940 | `iptv_epg_tr:A2.tr` |
-| Türkiyə | 360 | `360.tr` | `iptv_org_ru` | 1080p | 4542 | `iptv_epg_tr:360.tr` |
-| Türkiyə | TLC | `TLC.tr` | `curated_fallback` | 1080p | 2262 | `iptv_epg_tr:TLC.tr` |
-| Türkiyə | DMAX | `DMAX.tr` | `curated_fallback` | 1080p | 1543 | `iptv_epg_tr:DMAX.tr` |
-| Türkiyə | TRT Türk | `TRTTurk.tr` | `qazim_all` | 1440p | 2402 | `iptv_epg_tr:TRTTURK.tr` |
-| Türkiyə | TRT Avaz | `TRTAvaz.tr` | `free_tv_tr` | 1440p | 1361 | `iptv_epg_tr:TRTAVAZ.tr` |
-| Türkiyə | TRT Çocuk | `TRTCocuk.tr` | `free_tv_tr` | 1440p | 2622 | `iptv_epg_tr:TRTÇocuk.tr` |
-| Türkiyə | TRT Müzik | `TRTMuzik.tr` | `free_tv_tr` | 1440p | 2219 | `iptv_epg_tr:TRTMüzik.tr` |
-| Türkiyə | Euro D | `EuroD.tr` | `rideordie16_tr` | 720p | 1667 | `-` |
-| Türkiyə | Show Türk | `ShowTurk.tr` | `curated_fallback` | 1080p | 1570 | `-` |
-| Türkiyə | ATV Avrupa | `ATVAvrupa.tr` | `iptv_org_tr` | 576p | 1112 | `-` |
-| Xəbər və Sənədli | TRT Haber | `TRTHaber.tr` | `qazim_all` | 1440p | 1944 | `iptv_epg_tr:TRTHaber.tr` |
-| Xəbər və Sənədli | TRT Haber (Ehtiyat) | `TRTHaber.tr` | `rideordie16_tr` | 720p | 1635 | `iptv_epg_tr:TRTHaber.tr` |
-| Xəbər və Sənədli | Habertürk | `HaberturkTV.tr` | `qazim_all` | 1080p | 1293 | `iptv_epg_tr:HABERTURK.tr` |
-| Xəbər və Sənədli | NTV Türkiye | `NTV.tr` | `qazim_all` | 1080p | 1949 | `iptv_epg_tr:NTV.tr` |
-| Xəbər və Sənədli | CNN Türk | `CNNTurk.tr` | `iptv_org_tr` | 1080p | 3252 | `iptv_epg_tr:CNNTÜRK.tr` |
-| Xəbər və Sənədli | A Haber | `AHaber.tr` | `iptv_org_tr` | 1080p | 4781 | `iptv_epg_tr:AHaber.tr` |
-| Xəbər və Sənədli | Sözcü TV | `SZC.tr` | `iptv_org_tr` | 1080p | 1547 | `-` |
-| Xəbər və Sənədli | Halk TV | `HalkTV.tr` | `qazim_all` | 1080p | 4306 | `iptv_epg_tr:HalkTV.tr` |
-| Xəbər və Sənədli | Haber Global | `HaberGlobal.tr` | `rideordie16_tr` | 720p | 958 | `iptv_epg_tr:HABERGLOBAL.tr` |
-| Xəbər və Sənədli | TV100 | `TV100.tr` | `curated_fallback` | 720p | 2275 | `iptv_epg_tr:TV100.tr` |
-| Xəbər və Sənədli | Bloomberg HT | `BloombergHT.tr` | `curated_fallback` | 1080p | 1543 | `iptv_epg_tr:BloombergHT.tr` |
-| Xəbər və Sənədli | TGRT Haber | `TGRTHaber.tr` | `qazim_all` | 720p | 3437 | `iptv_epg_tr:TGRTHaber.tr` |
-| Xəbər və Sənədli | Ülke TV | `UlkeTV.tr` | `curated_fallback` | 1080p | 2561 | `iptv_epg_tr:UlkeTV.tr` |
-| Xəbər və Sənədli | 24 TV | `24TV.tr` | `iptv_org_tr` | 1080p | 3988 | `iptv_epg_tr:KANAL24.tr` |
-| Xəbər və Sənədli | TVNET | `TVNET.tr` | `curated_fallback` | 720p | 2073 | `iptv_epg_tr:TVNET.tr` |
-| Xəbər və Sənədli | KRT TV | `KRTTV.tr` | `iptv_org_tr` | 1080p | 1473 | `iptv_epg_tr:KRTTV.tr` |
-| Xəbər və Sənədli | TRT World | `TRTWorld.tr` | `free_tv_tr` | 1440p | 1988 | `iptv_epg_tr:TRTWorld.tr` |
-| Rusiya | Первый канал | `ChannelOne.ru` | `curated_fallback` | 576p | 3108 | `iptvx_lite:pervy` |
-| Rusiya | Россия 1 | `Russia1.ru` | `curated_fallback` | 576p | 3072 | `iptvx_lite:rossia1` |
-| Rusiya | НТВ | `NTV.ru` | `iptv_org_ru` | 576p | 2810 | `iptvx_lite:ntv` |
-| Rusiya | НТВ (Ehtiyat) | `NTV.ru` | `iptv_org_ru` | 576p | 3792 | `iptvx_lite:ntv` |
-| Rusiya | Пятый канал | `5Kanal.ru` | `curated_fallback` | 576p | 3437 | `iptvx_lite:5kanal-ru` |
-| Rusiya | Россия-Культура | `RussiaK.ru` | `iptv_org_ru` | 576p | 2341 | `iptvx_lite:kultura` |
-| Rusiya | Россия 24 | `Russia24.ru` | `curated_fallback` | 576p | 3090 | `iptvx_lite:rossia-24` |
-| Rusiya | ТВ Центр | `TVCentr.ru` | `iptv_org_ru` | 576p | 4487 | `iptvx_lite:tvcentr` |
-| Rusiya | РЕН ТВ | `RENTV.ru` | `iptv_org_ru` | 576p | 3987 | `iptvx_lite:rentv` |
-| Rusiya | СТС | `STS.ru` | `iptv_org_ru` | 576p | 3200 | `iptvx_lite:sts` |
-| Rusiya | ТНТ | `TNT.ru` | `iptv_org_ru` | 576p | 3220 | `iptvx_lite:tnt` |
-| Rusiya | Домашний | `Domashny.ru` | `iptv_org_ru` | 576p | 3192 | `iptvx_lite:domashny` |
-| Rusiya | ТВ-3 | `TV3.ru` | `iptv_org_ru` | 576p | 5118 | `iptvx_lite:tv3-ru` |
+| İdman | A Spor | `ASpor.tr` | `iptv_org_tr` | 1080p | 4439 | `iptv_epg_tr:ASpor.tr` |
+| İdman | A Spor (Ehtiyat) | `ASpor.tr` | `curated_fallback` | 720p | 1891 | `iptv_epg_tr:ASpor.tr` |
+| İdman | beIN Sports Haber | `beINSportsHaber.tr` | `curated_fallback` | 1080p | 1297 | `epgshare_tr1:beIN.SPORTS.HABER.HD.tr` |
+| İdman | FB TV | `FBTV.tr` | `iptv_org_tr` | 720p | 2474 | `iptv_epg_tr:FBTV.tr` |
+| İdman | TJK TV | `TJKTV.tr` | `rideordie16_tr` | 1080p | 5148 | `-` |
+| İdman | Матч ТВ | `MatchTV.ru` | `curated_fallback` | 1080p | 3315 | `iptvx_lite:match-tv` |
+| İdman | Eurosport 1 | `Eurosport1.tr` | `iptv_org_sports` | 1080p | 2967 | `iptv_epg_tr:Eurosport1.tr` |
+| İdman | Eurosport 2 | `Eurosport2.tr` | `iptv_org_sports` | 1080p | 3021 | `iptv_epg_tr:Eurosport2.tr` |
+| Türkiyə | TRT 1 | `TRT1.tr` | `ci_geo_preserved` | - | 0 | `iptv_epg_tr:TRT1.tr` |
+| Türkiyə | TRT 1 (Ehtiyat) | `TRT1.tr` | `free_tv_tr` | 1440p | 2617 | `iptv_epg_tr:TRT1.tr` |
+| Türkiyə | ATV Türkiye | `ATV.tr` | `curated_fallback` | 720p | 1235 | `iptv_epg_tr:ATV.tr` |
+| Türkiyə | ATV Türkiye (Ehtiyat) | `ATV.tr` | `qazim_all` | 1080p | 8037 | `iptv_epg_tr:ATV.tr` |
+| Türkiyə | Kanal D | `KanalD.tr` | `curated_fallback` | 1080p | 1877 | `iptv_epg_tr:KanalD.tr` |
+| Türkiyə | Kanal D (Ehtiyat) | `KanalD.tr` | `iptv_org_tr` | 1080p | 3515 | `iptv_epg_tr:KanalD.tr` |
+| Türkiyə | Show TV | `ShowTV.tr` | `qazim_all` | 1080p | 2957 | `iptv_epg_tr:ShowTV.tr` |
+| Türkiyə | Show TV (Ehtiyat) | `ShowTV.tr` | `curated_fallback` | 720p | 1324 | `iptv_epg_tr:ShowTV.tr` |
+| Türkiyə | Star TV | `StarTV.tr` | `qazim_all` | 720p | 3500 | `iptv_epg_tr:StarTV.tr` |
+| Türkiyə | Star TV (Ehtiyat) | `StarTV.tr` | `iptv_org_tr` | 720p | 3180 | `iptv_epg_tr:StarTV.tr` |
+| Türkiyə | NOW | `NOWTV.tr` | `curated_fallback` | 1080p | 1201 | `iptv_epg_tr:NOWTV.tr` |
+| Türkiyə | NOW (Ehtiyat) | `NOWTV.tr` | `iptv_org_tr` | 720p | 4110 | `iptv_epg_tr:NOWTV.tr` |
+| Türkiyə | TV8 | `TV8.tr` | `curated_fallback` | 1080p | 1180 | `iptv_epg_tr:TV8.tr` |
+| Türkiyə | Kanal 7 | `Kanal7.tr` | `curated_fallback` | 1080p | 1770 | `iptv_epg_tr:KANAL7.tr` |
+| Türkiyə | Beyaz TV | `BeyazTV.tr` | `qazim_all` | 1080p | 3463 | `iptv_epg_tr:BEYAZTV.tr` |
+| Türkiyə | Teve2 | `Teve2.tr` | `rideordie16_tr` | 720p | 1713 | `iptv_epg_tr:Teve2.tr` |
+| Türkiyə | A2 | `A2.tr` | `curated_fallback` | 720p | 1778 | `iptv_epg_tr:A2.tr` |
+| Türkiyə | A2 (Ehtiyat) | `A2.tr` | `iptv_org_tr` | 1080p | 6462 | `iptv_epg_tr:A2.tr` |
+| Türkiyə | 360 | `360.tr` | `iptv_org_ru` | 1080p | 3999 | `iptv_epg_tr:360.tr` |
+| Türkiyə | TLC | `TLC.tr` | `curated_fallback` | 1080p | 1780 | `iptv_epg_tr:TLC.tr` |
+| Türkiyə | DMAX | `DMAX.tr` | `curated_fallback` | 1080p | 1801 | `iptv_epg_tr:DMAX.tr` |
+| Türkiyə | TRT 2 | `TRT2.tr` | `free_tv_tr` | 1440p | 3231 | `iptv_epg_tr:TRT2.tr` |
+| Türkiyə | TRT Türk | `TRTTurk.tr` | `qazim_all` | 1440p | 11493 | `iptv_epg_tr:TRTTURK.tr` |
+| Türkiyə | TRT Avaz | `TRTAvaz.tr` | `free_tv_tr` | 1440p | 10635 | `iptv_epg_tr:TRTAVAZ.tr` |
+| Türkiyə | TRT Çocuk | `TRTCocuk.tr` | `curated_fallback` | 1080p | 1756 | `iptv_epg_tr:TRTÇocuk.tr` |
+| Türkiyə | TRT Müzik | `TRTMuzik.tr` | `free_tv_tr` | 1440p | 7161 | `iptv_epg_tr:TRTMüzik.tr` |
+| Türkiyə | Euro D | `EuroD.tr` | `rideordie16_tr` | 720p | 1548 | `-` |
+| Türkiyə | Show Türk | `ShowTurk.tr` | `curated_fallback` | 1080p | 1791 | `-` |
+| Türkiyə | ATV Avrupa | `ATVAvrupa.tr` | `ci_geo_preserved` | - | 0 | `-` |
+| Xəbər və Sənədli | TRT Haber | `TRTHaber.tr` | `qazim_all` | 1440p | 7409 | `iptv_epg_tr:TRTHaber.tr` |
+| Xəbər və Sənədli | TRT Haber (Ehtiyat) | `TRTHaber.tr` | `rideordie16_tr` | 720p | 2710 | `iptv_epg_tr:TRTHaber.tr` |
+| Xəbər və Sənədli | Habertürk | `HaberturkTV.tr` | `qazim_all` | 1080p | 1971 | `iptv_epg_tr:HABERTURK.tr` |
+| Xəbər və Sənədli | NTV Türkiye | `NTV.tr` | `iptv_org_tr` | 1080p | 3556 | `iptv_epg_tr:NTV.tr` |
+| Xəbər və Sənədli | CNN Türk | `CNNTurk.tr` | `iptv_org_tr` | 1080p | 2058 | `iptv_epg_tr:CNNTÜRK.tr` |
+| Xəbər və Sənədli | A Haber | `AHaber.tr` | `iptv_org_tr` | 1080p | 4797 | `iptv_epg_tr:AHaber.tr` |
+| Xəbər və Sənədli | Sözcü TV | `SZC.tr` | `iptv_org_tr` | 1080p | 1247 | `-` |
+| Xəbər və Sənədli | Halk TV | `HalkTV.tr` | `qazim_all` | 1080p | 3146 | `iptv_epg_tr:HalkTV.tr` |
+| Xəbər və Sənədli | Haber Global | `HaberGlobal.tr` | `rideordie16_tr` | 720p | 1259 | `iptv_epg_tr:HABERGLOBAL.tr` |
+| Xəbər və Sənədli | TV100 | `TV100.tr` | `curated_fallback` | 720p | 1721 | `iptv_epg_tr:TV100.tr` |
+| Xəbər və Sənədli | Bloomberg HT | `BloombergHT.tr` | `curated_fallback` | 1080p | 1287 | `iptv_epg_tr:BloombergHT.tr` |
+| Xəbər və Sənədli | TGRT Haber | `TGRTHaber.tr` | `qazim_all` | 720p | 3846 | `iptv_epg_tr:TGRTHaber.tr` |
+| Xəbər və Sənədli | Ülke TV | `UlkeTV.tr` | `curated_fallback` | 1080p | 1772 | `iptv_epg_tr:UlkeTV.tr` |
+| Xəbər və Sənədli | TVNET | `TVNET.tr` | `curated_fallback` | 720p | 1668 | `iptv_epg_tr:TVNET.tr` |
+| Xəbər və Sənədli | KRT TV | `KRTTV.tr` | `iptv_org_tr` | 1080p | 1106 | `iptv_epg_tr:KRTTV.tr` |
+| Xəbər və Sənədli | TRT World | `TRTWorld.tr` | `free_tv_tr` | 1440p | 2116 | `iptv_epg_tr:TRTWorld.tr` |
+| Rusiya | Первый канал | `ChannelOne.ru` | `curated_fallback` | 576p | 2569 | `iptvx_lite:pervy` |
+| Rusiya | Россия 1 | `Russia1.ru` | `curated_fallback` | 576p | 2617 | `iptvx_lite:rossia1` |
+| Rusiya | НТВ | `NTV.ru` | `iptv_org_ru` | 576p | 2963 | `iptvx_lite:ntv` |
+| Rusiya | НТВ (Ehtiyat) | `NTV.ru` | `iptv_org_ru` | 576p | 3596 | `iptvx_lite:ntv` |
+| Rusiya | Пятый канал | `5Kanal.ru` | `curated_fallback` | 576p | 2819 | `iptvx_lite:5kanal-ru` |
+| Rusiya | Россия-Культура | `RussiaK.ru` | `iptv_org_ru` | 576p | 2605 | `iptvx_lite:kultura` |
+| Rusiya | Россия 24 | `Russia24.ru` | `curated_fallback` | 576p | 2728 | `iptvx_lite:rossia-24` |
+| Rusiya | ТВ Центр | `TVCentr.ru` | `iptv_org_ru` | 576p | 2799 | `iptvx_lite:tvcentr` |
+| Rusiya | РЕН ТВ | `RENTV.ru` | `iptv_org_ru` | 576p | 2612 | `iptvx_lite:rentv` |
+| Rusiya | СТС | `STS.ru` | `iptv_org_ru` | 576p | 2579 | `iptvx_lite:sts` |
+| Rusiya | ТНТ | `TNT.ru` | `iptv_org_ru` | 576p | 2622 | `iptvx_lite:tnt` |
+| Rusiya | Домашний | `Domashny.ru` | `iptv_org_ru` | 576p | 2826 | `iptvx_lite:domashny` |
+| Rusiya | ТВ-3 | `TV3.ru` | `iptv_org_ru` | 576p | 2594 | `iptvx_lite:tv3-ru` |
 | Rusiya | Пятница! | `Pyatnitsa.ru` | `ci_geo_preserved` | - | 0 | `iptv_epg_ru:Пятница.ru` |
-| Rusiya | Пятница! (Ehtiyat) | `Pyatnitsa.ru` | `iptv_org_ru` | 576p | 3530 | `iptv_epg_ru:Пятница.ru` |
-| Rusiya | Звезда | `Zvezda.ru` | `iptv_org_ru` | 1080p | 5910 | `-` |
-| Rusiya | МИР | `Mir.ru` | `free_tv_ru` | 1080p | 2984 | `iptvx_lite:mir` |
-| Rusiya | МИР 24 | `Mir24.ru` | `curated_fallback` | 1080p | 1477 | `iptvx_lite:mir-24` |
-| Rusiya | ОТР | `OTR.ru` | `iptv_org_ru` | 576p | 3483 | `iptvx_lite:otr` |
-| Rusiya | Карусель | `Karusel.ru` | `curated_fallback` | 576p | 3550 | `iptvx_lite:karusel` |
+| Rusiya | Пятница! (Ehtiyat) | `Pyatnitsa.ru` | `iptv_org_ru` | 576p | 2599 | `iptv_epg_ru:Пятница.ru` |
+| Rusiya | Звезда | `Zvezda.ru` | `iptv_org_ru` | 1080p | 5189 | `-` |
+| Rusiya | МИР | `Mir.ru` | `free_tv_ru` | 1080p | 2071 | `iptvx_lite:mir` |
+| Rusiya | МИР 24 | `Mir24.ru` | `curated_fallback` | 1080p | 1645 | `iptvx_lite:mir-24` |
+| Rusiya | ОТР | `OTR.ru` | `iptv_org_ru` | 576p | 2590 | `iptvx_lite:otr` |
+| Rusiya | Карусель | `Karusel.ru` | `curated_fallback` | 576p | 2868 | `iptvx_lite:karusel` |
 | Rusiya | РБК | `RBK.ru` | `ci_geo_preserved` | - | 0 | `iptvx_lite:rbk` |
-| Rusiya | Известия | `Izvestia.ru` | `iptv_org_ru` | 1080p | 1628 | `iptvx_lite:izvestia` |
+| Rusiya | Известия | `Izvestia.ru` | `iptv_org_ru` | 1080p | 1761 | `iptvx_lite:izvestia` |
 | Rusiya | Муз-ТВ | `MuzTV.ru` | `ci_geo_preserved` | - | 0 | `iptvx_lite:muztv` |
 | Rusiya | ТНТ Music | `TNTMusic.ru` | `ci_geo_preserved` | - | 0 | `iptvx_lite:tnt-music` |
 | Rusiya | Че | `Che.ru` | `ci_geo_preserved` | - | 0 | `iptvx_lite:che` |
-| Rusiya | Спас | `Spas.ru` | `iptv_org_ru` | 576p | 3419 | `iptvx_lite:spas` |
+| Rusiya | Спас | `Spas.ru` | `iptv_org_ru` | 576p | 2605 | `iptvx_lite:spas` |
 
 ## Unavailable / Dropped Curated Channels
 
@@ -151,9 +150,9 @@
 | İdman | HT Spor | no_upstream_match |
 | İdman | Sports TV | <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat |
 | İdman | GS TV | http_404 |
-| Türkiyə | TRT 2 | http_403 |
 | Türkiyə | Euro Star | http_403 |
 | Xəbər və Sənədli | TRT Belgesel | http_403; http_503 |
 | Xəbər və Sənədli | Tele1 | <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat |
+| Xəbər və Sənədli | 24 TV | Remote end closed connection without response; http_404 |
 | Rusiya | Москва 24 | no_upstream_match |
 | Rusiya | Ю | http_403 |

@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-01T19:52:26.631832+00:00",
+  "generated_at_utc": "2026-12-03T01:01:30.175231+00:00",
   "mode": "ci",
-  "total_entries": 115,
+  "total_entries": 114,
   "dropped_count": 17,
   "dropped": [
     {
@@ -61,11 +61,6 @@
     },
     {
       "group": "Türkiyə",
-      "name": "TRT 2",
-      "reason": "http_403"
-    },
-    {
-      "group": "Türkiyə",
       "name": "Euro Star",
       "reason": "http_403"
     },
@@ -80,6 +75,11 @@
       "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat"
     },
     {
+      "group": "Xəbər və Sənədli",
+      "name": "24 TV",
+      "reason": "Remote end closed connection without response; http_404"
+    },
+    {
       "group": "Rusiya",
       "name": "Москва 24",
       "reason": "no_upstream_match"
@@ -91,11 +91,11 @@
     }
   ],
   "epg": {
-    "total_unique_channels": 101,
+    "total_unique_channels": 100,
     "matched_epg_channels": 69,
     "written_channel_nodes": 69,
-    "written_programmes": 9219,
-    "epg_gz_bytes": 500119,
+    "written_programmes": 8602,
+    "epg_gz_bytes": 479307,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
@@ -124,6 +124,7 @@
       "360.tr": "iptv_epg_tr:360.tr",
       "TLC.tr": "iptv_epg_tr:TLC.tr",
       "DMAX.tr": "iptv_epg_tr:DMAX.tr",
+      "TRT2.tr": "iptv_epg_tr:TRT2.tr",
       "TRTTurk.tr": "iptv_epg_tr:TRTTURK.tr",
       "TRTAvaz.tr": "iptv_epg_tr:TRTAVAZ.tr",
       "TRTCocuk.tr": "iptv_epg_tr:TRTÇocuk.tr",
@@ -139,7 +140,6 @@
       "BloombergHT.tr": "iptv_epg_tr:BloombergHT.tr",
       "TGRTHaber.tr": "iptv_epg_tr:TGRTHaber.tr",
       "UlkeTV.tr": "iptv_epg_tr:UlkeTV.tr",
-      "24TV.tr": "iptv_epg_tr:KANAL24.tr",
       "TVNET.tr": "iptv_epg_tr:TVNET.tr",
       "KRTTV.tr": "iptv_epg_tr:KRTTV.tr",
       "TRTWorld.tr": "iptv_epg_tr:TRTWorld.tr",
