@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-03T01:01:30.175231+00:00",
+  "generated_at_utc": "2026-12-04T03:33:19.446948+00:00",
   "mode": "ci",
   "total_entries": 114,
   "dropped_count": 17,
@@ -92,10 +92,10 @@
   ],
   "epg": {
     "total_unique_channels": 100,
-    "matched_epg_channels": 69,
-    "written_channel_nodes": 69,
-    "written_programmes": 8602,
-    "epg_gz_bytes": 479307,
+    "matched_epg_channels": 70,
+    "written_channel_nodes": 70,
+    "written_programmes": 7871,
+    "epg_gz_bytes": 488550,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
@@ -156,6 +156,7 @@
       "Domashny.ru": "iptvx_lite:domashny",
       "TV3.ru": "iptvx_lite:tv3-ru",
       "Pyatnitsa.ru": "iptv_epg_ru:Пятница.ru",
+      "Zvezda.ru": "iptvx_lite:zvezda",
       "Mir.ru": "iptvx_lite:mir",
       "Mir24.ru": "iptvx_lite:mir-24",
       "OTR.ru": "iptvx_lite:otr",
