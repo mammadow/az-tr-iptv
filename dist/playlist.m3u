@@ -9,6 +9,8 @@ https://live.itv.az/itv.m3u8
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
 #EXTINF:-1 tvg-id="XezerTV.az" tvg-name="Xəzər TV" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png" group-title="Azərbaycan",Xəzər TV
 https://operativmm.az/tvs/xezer/stream/index.m3u8
+#EXTINF:-1 tvg-id="XezerTV.az" tvg-name="Xəzər TV (Ehtiyat)" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/05/Xazar_TV_Logo.png" group-title="Azərbaycan",Xəzər TV (Ehtiyat)
+https://xezer.tvstream.az/hls/stream/index.m3u8
 #EXTINF:-1 tvg-id="ARB.az" tvg-name="ARB" tvg-logo="https://i.imgur.com/E97M2OL.png" group-title="Azərbaycan",ARB
 http://185.32.44.154/arb/index.m3u8
 #EXTINF:-1 tvg-id="ARB.az" tvg-name="ARB (Ehtiyat)" tvg-logo="https://i.imgur.com/E97M2OL.png" group-title="Azərbaycan",ARB (Ehtiyat)
@@ -22,7 +24,7 @@ https://operativmm.az/tvs/space/stream8/index.m3u8
 #EXTINF:-1 tvg-id="MedeniyyetTV.az" tvg-name="Mədəniyyət TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/fc/M%C9%99d%C9%99niyy%C9%99t_TV_logo.png" group-title="Azərbaycan",Mədəniyyət TV
 http://185.32.44.154/medeniyyet/index.m3u8
 #EXTINF:-1 tvg-id="BakuTV.az" tvg-name="Baku TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Baku_TV_%282018%29.png/500px-Baku_TV_%282018%29.png" group-title="Azərbaycan",Baku TV
-https://rtmp.baku.tv/hls/bakutv_1080p.m3u8
+https://rtmp.baku.tv/hls/bakutv.m3u8
 #EXTINF:-1 tvg-id="APATV.az" tvg-name="APA TV" group-title="Azərbaycan",APA TV
 http://stream.apa.tv/apastream/index.m3u8
 #EXTINF:-1 tvg-id="KanalS.az" tvg-name="Kanal S" tvg-logo="https://i.imgur.com/W0JBoSQ.png" group-title="Azərbaycan",Kanal S
@@ -37,14 +39,12 @@ https://live.eltv.az/live/eltv/playlist.m3u8
 http://edge-rs-01.maksnet.tv/cubesanewz-secure/smil:cubesanewz-secure.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="AyazTV.az" tvg-name="Ayaz TV" tvg-logo="https://www.ayaztv.com/storage/assets/site_logo.png" group-title="Azərbaycan",Ayaz TV
 https://janya-ayaztv.vgcdn.net/ptnr-WebApp/title-Ayaz_TV/v1/vglive-sk-934820/main.m3u8
-#EXTINF:-1 tvg-id="AzStarTV.ca" tvg-name="AzStarTV" tvg-logo="https://i.imgur.com/di3XX5L.png" group-title="Azərbaycan",AzStarTV
-http://live.azstartv.com/azstar/smil:azstar.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="AzstarTV.az" tvg-name="Azstar TV" tvg-logo="https://i.imgur.com/di3XX5L.png" group-title="Azərbaycan",Azstar TV
+https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
 #EXTINF:-1 tvg-id="BalacanTV.az" tvg-name="Balacan TV" group-title="Azərbaycan",Balacan TV
 https://v2.catcast.tv/content/50634/seg-25745099-v1-a1/index.m3u8
 #EXTINF:-1 tvg-id="FTV.az" tvg-name="FTV" group-title="Azərbaycan",FTV
 https://stream.ftv.az/live/ftv.m3u8
-#EXTINF:-1 tvg-id="KNMusicTV.az" tvg-name="KN Music TV" tvg-logo="https://www.knmusictv.com/wp-content/uploads/2026/01/LOGO2112.png" group-title="Azərbaycan",KN Music TV
-https://cdn4.yayin.com.tr/kntv/video.m3u8
 #EXTINF:-1 tvg-id="MusicAzerbaijan.az" tvg-name="Music Azerbaijan" group-title="Azərbaycan",Music Azerbaijan
 https://cdn-sinematv.yayin.com.tr/sinematv/sinematv/playlist.m3u8
 #EXTINF:-1 tvg-id="NowMusicAZ.az" tvg-name="Now Music AZ" group-title="Azərbaycan",Now Music AZ
@@ -65,6 +65,10 @@ https://nl.livekadeh.com/hls2/vilayet.m3u8
 http://911play.ru:3456/live/VostokSite/cdnVostaoc911tv123456/489.m3u8
 #EXTINF:-1 tvg-id="ZahraTV.az" tvg-name="Zahra TV" group-title="Azərbaycan",Zahra TV
 https://ak.imamhussein.live/alzahratvlive/alzahra.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="AzStarTV.ca" tvg-name="AzStarTV" tvg-logo="https://i.imgur.com/di3XX5L.png" group-title="Azərbaycan",AzStarTV
+http://live.azstartv.com/azstar/smil:azstar.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="KNMusicTV.az" tvg-name="KN Music TV" tvg-logo="https://www.knmusictv.com/wp-content/uploads/2026/01/LOGO2112.png" group-title="Azərbaycan",KN Music TV
+https://cdn4.yayin.com.tr/kntv/video.m3u8
 #EXTINF:-1 tvg-id="CBCSport.az" tvg-name="CBC Sport" tvg-logo="https://upload.wikimedia.org/wikipedia/az/0/04/CBC_Sport_TV_loqo.png" group-title="İdman",CBC Sport
 https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8
 #EXTINF:-1 tvg-id="IdmanTV.az" tvg-name="İdman TV" tvg-logo="https://i.imgur.com/fM9FOrZ.png" group-title="İdman",İdman TV
@@ -136,7 +140,7 @@ https://tv-trtturk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTAvaz.tr" tvg-name="TRT Avaz" tvg-logo="https://i.imgur.com/VhTwXu5.png" group-title="Türkiyə",TRT Avaz
 https://tv-trtavaz.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="TRTCocuk.tr" tvg-name="TRT Çocuk" tvg-logo="https://i.imgur.com/QLFmD6d.png" group-title="Türkiyə",TRT Çocuk
-https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/trtcocukhd.m3u8
 #EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-name="TRT Müzik" tvg-logo="https://i.imgur.com/fIVFCEd.png" group-title="Türkiyə",TRT Müzik
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="EuroD.tr" tvg-name="Euro D" tvg-logo="https://i.ibb.co/jMQTJmh/euro-d.png" group-title="Türkiyə",Euro D
@@ -207,8 +211,8 @@ http://31.148.5.241/kanal_15/index.m3u8
 http://s7.merlive.am/Pyatnica/index.m3u8
 #EXTINF:-1 tvg-id="Pyatnitsa.ru" tvg-name="Пятница! (Ehtiyat)" tvg-logo="https://i.imgur.com/UfmlXxe.png" group-title="Rusiya",Пятница! (Ehtiyat)
 http://31.148.5.241/kanal_16/index.m3u8
-#EXTINF:-1 tvg-id="Zvezda.ru" tvg-name="Звезда" tvg-logo="https://i.imgur.com/c0L0ncA.png" group-title="Rusiya",Звезда
-https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8
+#EXTINF:-1 tvg-id="Zvezda.ru" tvg-name="Звезда" tvg-logo="https://i.imgur.com/4PAcpfM.png" group-title="Rusiya",Звезда
+https://tvzvezda.bonus-tv.ru/cdn/tvzvezda/playlist.m3u8
 #EXTINF:-1 tvg-id="Mir.ru" tvg-name="МИР" tvg-logo="https://i.imgur.com/L2slsbG.png" group-title="Rusiya",МИР
 http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mirtv_2500/playlist.m3u8
 #EXTINF:-1 tvg-id="Mir24.ru" tvg-name="МИР 24" tvg-logo="https://i.imgur.com/dj9c8Yd.png" group-title="Rusiya",МИР 24
