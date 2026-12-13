@@ -47,6 +47,8 @@ http://live.azstartv.com/azstar/smil:azstar.smil/playlist.m3u8
 https://v2.catcast.tv/content/50634/seg-25745099-v1-a1/index.m3u8
 #EXTINF:-1 tvg-id="FTV.az" tvg-name="FTV" group-title="Azərbaycan",FTV
 https://stream.ftv.az/live/ftv.m3u8
+#EXTINF:-1 tvg-id="GunAZTV.az" tvg-name="GunAZ TV" group-title="Azərbaycan",GunAZ TV
+https://tv.gunaz.tv/hls/live.m3u8
 #EXTINF:-1 tvg-id="MusicAzerbaijan.az" tvg-name="Music Azerbaijan" group-title="Azərbaycan",Music Azerbaijan
 https://cdn-sinematv.yayin.com.tr/sinematv/sinematv/playlist.m3u8
 #EXTINF:-1 tvg-id="NowMusicAZ.az" tvg-name="Now Music AZ" group-title="Azərbaycan",Now Music AZ
@@ -129,8 +131,8 @@ http://live.duhnet.tv/S2/HLS_LIVE/teve2np/track_4_1000/playlist.m3u8
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/a2hd.m3u8
 #EXTINF:-1 tvg-id="A2.tr" tvg-name="A2 (Ehtiyat)" tvg-logo="https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png" group-title="Türkiyə",A2 (Ehtiyat)
 https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8
-#EXTINF:-1 tvg-id="360.tr" tvg-name="360" tvg-logo="https://i.imgur.com/VTJqdoX.png" group-title="Türkiyə",360
-https://cdn-evacoder-tv.facecast.io/evacoder_hls_hi/CkxfR1xNUAJwTgtXTBZTAJli/index.m3u8
+#EXTINF:-1 tvg-id="360.tr" tvg-name="360" tvg-logo="https://i.imgur.com/agn47sQ.png" group-title="Türkiyə",360
+https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8
 #EXTINF:-1 tvg-id="TLC.tr" tvg-name="TLC" tvg-logo="https://i.ibb.co/Cm1nYZK/tlc.png" group-title="Türkiyə",TLC
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tlchd.m3u8
 #EXTINF:-1 tvg-id="DMAX.tr" tvg-name="DMAX" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/DMAX_BLACK.svg/960px-DMAX_BLACK.svg.png" group-title="Türkiyə",DMAX
@@ -147,6 +149,8 @@ https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/t
 https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-id="EuroD.tr" tvg-name="Euro D" tvg-logo="https://i.ibb.co/jMQTJmh/euro-d.png" group-title="Türkiyə",Euro D
 http://live.duhnet.tv/S2/HLS_LIVE/eurodnp/track_4_1000/playlist.m3u8
+#EXTINF:-1 tvg-id="EuroStar.tr" tvg-name="Euro Star" tvg-logo="https://i.imgur.com/kb165Ot.png" group-title="Türkiyə",Euro Star
+https://parsa-tv.ya267961.workers.dev/Euro-Star
 #EXTINF:-1 tvg-id="ShowTurk.tr" tvg-name="Show Türk" tvg-logo="https://i.ibb.co/rtCJSqm/show-turk.png" group-title="Türkiyə",Show Türk
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/showturkhd.m3u8
 #EXTINF:-1 tvg-id="ATVAvrupa.tr" tvg-name="ATV Avrupa" tvg-logo="https://i.tmgrup.com.tr/aav/site/v1/i/atv-avrupa-logo.png" group-title="Türkiyə",ATV Avrupa
@@ -177,6 +181,8 @@ https://tv.ensonhaber.com/bloomberght/bloomberght.m3u8
 https://canli.tgrthaber.com/tgrt.m3u8
 #EXTINF:-1 tvg-id="UlkeTV.tr" tvg-name="Ülke TV" tvg-logo="https://i.ibb.co/zG9kTh6/ulke-tv.png" group-title="Xəbər və Sənədli",Ülke TV
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/ulketvhd.m3u8
+#EXTINF:-1 tvg-id="24TV.tr" tvg-name="24 TV" tvg-logo="https://i.imgur.com/8FO41es.png" group-title="Xəbər və Sənədli",24 TV
+https://kanal24-live.lg.mncdn.com/kanal24_turkmedya/live.m3u8
 #EXTINF:-1 tvg-id="TVNET.tr" tvg-name="TVNET" tvg-logo="https://i.ibb.co/2jtzN6F/tvnet.png" group-title="Xəbər və Sənədli",TVNET
 https://raw.githubusercontent.com/yaskar661-lgtm/stream/refs/heads/main/filbox/tvnethd.m3u8
 #EXTINF:-1 tvg-id="KRTTV.tr" tvg-name="KRT TV" tvg-logo="https://i.imgur.com/9ZKqdQJ.png" group-title="Xəbər və Sənədli",KRT TV

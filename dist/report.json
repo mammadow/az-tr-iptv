@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-12T17:18:22.015803+00:00",
+  "generated_at_utc": "2026-12-13T16:37:12.693078+00:00",
   "mode": "ci",
-  "total_entries": 117,
-  "dropped_count": 17,
+  "total_entries": 120,
+  "dropped_count": 15,
   "dropped": [
     {
       "group": "Azərbaycan",
@@ -60,11 +60,6 @@
       "reason": "http_404"
     },
     {
-      "group": "Türkiyə",
-      "name": "Euro Star",
-      "reason": "http_403"
-    },
-    {
       "group": "Xəbər və Sənədli",
       "name": "TRT Belgesel",
       "reason": "http_403; http_503"
@@ -73,11 +68,6 @@
       "group": "Xəbər və Sənədli",
       "name": "Tele1",
       "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismat"
-    },
-    {
-      "group": "Xəbər və Sənədli",
-      "name": "24 TV",
-      "reason": "Remote end closed connection without response; http_404"
     },
     {
       "group": "Rusiya",
@@ -91,11 +81,11 @@
     }
   ],
   "epg": {
-    "total_unique_channels": 101,
-    "matched_epg_channels": 70,
-    "written_channel_nodes": 70,
-    "written_programmes": 7925,
-    "epg_gz_bytes": 476608,
+    "total_unique_channels": 104,
+    "matched_epg_channels": 71,
+    "written_channel_nodes": 71,
+    "written_programmes": 7218,
+    "epg_gz_bytes": 390879,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
@@ -140,6 +130,7 @@
       "BloombergHT.tr": "iptv_epg_tr:BloombergHT.tr",
       "TGRTHaber.tr": "iptv_epg_tr:TGRTHaber.tr",
       "UlkeTV.tr": "iptv_epg_tr:UlkeTV.tr",
+      "24TV.tr": "iptv_epg_tr:KANAL24.tr",
       "TVNET.tr": "iptv_epg_tr:TVNET.tr",
       "KRTTV.tr": "iptv_epg_tr:KRTTV.tr",
       "TRTWorld.tr": "iptv_epg_tr:TRTWorld.tr",
