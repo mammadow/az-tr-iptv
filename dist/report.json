@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T08:43:51.071479+00:00",
+  "generated_at_utc": "2026-12-21T09:34:43.843077+00:00",
   "mode": "ci",
   "total_entries": 121,
   "dropped_count": 15,
@@ -82,13 +82,12 @@
   ],
   "epg": {
     "total_unique_channels": 104,
-    "matched_epg_channels": 71,
-    "written_channel_nodes": 71,
-    "written_programmes": 6910,
-    "epg_gz_bytes": 380957,
+    "matched_epg_channels": 70,
+    "written_channel_nodes": 70,
+    "written_programmes": 8745,
+    "epg_gz_bytes": 480805,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
-      "IctimaiTV.az": "iptvx_lite:ictimai-tv",
       "XezerTV.az": "iptvx_lite:xezer",
       "MedeniyyetTV.az": "iptvx_lite:medeniyyet",
       "VostokTV.az": "iptvx_lite:vostok-tv",
