@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T09:58:42.756417+00:00",
+  "generated_at_utc": "2026-12-30T09:49:42.181389+00:00",
   "mode": "ci",
   "total_entries": 121,
   "dropped_count": 15,
@@ -84,8 +84,8 @@
     "total_unique_channels": 104,
     "matched_epg_channels": 71,
     "written_channel_nodes": 71,
-    "written_programmes": 8603,
-    "epg_gz_bytes": 457128,
+    "written_programmes": 7872,
+    "epg_gz_bytes": 436435,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
