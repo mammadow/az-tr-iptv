@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-30T09:49:42.181389+00:00",
+  "generated_at_utc": "2026-12-31T09:50:24.649449+00:00",
   "mode": "ci",
-  "total_entries": 121,
-  "dropped_count": 15,
+  "total_entries": 120,
+  "dropped_count": 16,
   "dropped": [
     {
       "group": "Azərbaycan",
@@ -60,6 +60,11 @@
       "reason": "http_404"
     },
     {
+      "group": "İdman",
+      "name": "TJK TV",
+      "reason": "http_401; http_404"
+    },
+    {
       "group": "Xəbər və Sənədli",
       "name": "TRT Belgesel",
       "reason": "http_403; http_503"
@@ -81,11 +86,11 @@
     }
   ],
   "epg": {
-    "total_unique_channels": 104,
+    "total_unique_channels": 103,
     "matched_epg_channels": 71,
     "written_channel_nodes": 71,
-    "written_programmes": 7872,
-    "epg_gz_bytes": 436435,
+    "written_programmes": 7772,
+    "epg_gz_bytes": 423697,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
