@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T10:09:38.805006+00:00",
+  "generated_at_utc": "2027-01-02T09:34:29.604630+00:00",
   "mode": "ci",
   "total_entries": 120,
   "dropped_count": 16,
@@ -62,7 +62,7 @@
     {
       "group": "İdman",
       "name": "TJK TV",
-      "reason": "The read operation timed out; http_401; http_404"
+      "reason": "http_401; http_404"
     },
     {
       "group": "Xəbər və Sənədli",
@@ -89,8 +89,8 @@
     "total_unique_channels": 103,
     "matched_epg_channels": 71,
     "written_channel_nodes": 71,
-    "written_programmes": 8057,
-    "epg_gz_bytes": 437987,
+    "written_programmes": 7548,
+    "epg_gz_bytes": 405527,
     "matched_map": {
       "AzTV.az": "iptvx_lite:aztv",
       "IctimaiTV.az": "iptvx_lite:ictimai-tv",
